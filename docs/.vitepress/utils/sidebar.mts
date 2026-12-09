@@ -17,6 +17,11 @@ const DEFAULT_DIR_LABELS: Record<string, { title: string; order: number }> = {
   probability: { title: '概率论与数理统计', order: 30 },
   discrete: { title: '离散数学', order: 40 },
   physics: { title: '大学物理 / 理工基础', order: 50 },
+  // Engineering Drawing
+  threads: { title: '螺纹与常用标准件', order: 10 },
+  views: { title: '视图与机件表达方法', order: 20 },
+  tolerances: { title: '公差配合与技术要求', order: 30 },
+  assemblies: { title: '零件图与装配图', order: 40 },
   // English
   vocabulary: { title: '词汇与短语积累', order: 10 },
   reading: { title: '阅读与长难句', order: 20 },

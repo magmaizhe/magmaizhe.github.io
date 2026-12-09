@@ -10,6 +10,7 @@ order: 10
 ::: info 文件存放约定
 - 计算机相关附件放在 `docs/public/files/cs/`
 - 数学与理工附件放在 `docs/public/files/math/`
+- 工程制图附件放在 `docs/public/files/drawing/`
 - 英语学习附件放在 `docs/public/files/english/`
 - 单文件建议控制在 **20 MB 以内**（GitHub 仓库单文件上限 100 MB，超大视频或安装包建议存网盘后在这里放外链卡片）。
 :::

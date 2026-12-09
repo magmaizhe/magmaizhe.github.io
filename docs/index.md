@@ -4,7 +4,7 @@ layout: home
 hero:
   name: Study Hub
   text: 个人学习资料与知识库
-  tagline: 系统沉淀计算机、数学理工与英语学习笔记，支持公式渲染、代码高亮、全文检索与附件资料归档。
+  tagline: 系统沉淀计算机、数学理工、工程制图与英语学习笔记，支持公式渲染、代码高亮、全文检索与附件资料归档。
   image:
     src: /logo.svg
     alt: Study Hub Logo
@@ -15,6 +15,9 @@ hero:
     - theme: alt
       text: 数学理工
       link: /math/
+    - theme: alt
+      text: 工程制图
+      link: /drawing/
     - theme: alt
       text: 英语外语
       link: /english/
@@ -33,6 +36,11 @@ features:
     details: 涵盖微积分、线性代数、概率统计与理工基础，原生支持 LaTeX 数学公式与推导整理。
     link: /math/
     linkText: 进入数学板块
+  - icon: 📏
+    title: 工程制图 / 机械制图
+    details: 涵盖螺纹与标准件、规定画法、标记规则、常用国标速查表、机件表达与习题精讲。
+    link: /drawing/
+    linkText: 进入工图板块
   - icon: 📖
     title: 英语 / 外语学习
     details: 词汇短语积累、外刊长难句拆解、写作模板与听力笔记，方便随时检索和复习巩固。
@@ -48,6 +56,12 @@ features:
 ## 近期重点复习
 
 <NavCards :items="[
+  {
+    title: '工程制图：螺纹全套知识与国标速查',
+    badge: '新增工图',
+    desc: '涵盖螺纹五要素、内外螺纹及旋合规定画法、M/Tr/B/G/Rc 标记规则、常用小径与螺距速查表及习题精讲。',
+    link: '/drawing/threads/'
+  },
   {
     title: 'C语言第5~7章详细复习笔记',
     badge: '何钦铭第4版',

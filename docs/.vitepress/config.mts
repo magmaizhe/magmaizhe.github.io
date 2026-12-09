@@ -8,7 +8,7 @@ export default defineConfig({
   lang: 'zh-CN',
   title: 'Study Hub',
   titleTemplate: ':title | Study Hub 学习资料库',
-  description: '个人学习资料与知识库 — 计算机 · 数学理工 · 英语外语 · 资源归档',
+  description: '个人学习资料与知识库 — 计算机 · 数学理工 · 工程制图 · 英语外语 · 资源归档',
   base: normalizedBase,
   cleanUrls: true,
   lastUpdated: true,
@@ -36,6 +36,7 @@ export default defineConfig({
       { text: '首页', link: '/' },
       { text: '计算机', link: '/cs/', activeMatch: '/cs/' },
       { text: '数学理工', link: '/math/', activeMatch: '/math/' },
+      { text: '工程制图', link: '/drawing/', activeMatch: '/drawing/' },
       { text: '英语外语', link: '/english/', activeMatch: '/english/' },
       { text: '资料与导航', link: '/resources/', activeMatch: '/resources/' },
       { text: '维护与部署', link: '/guide/how-to-organize', activeMatch: '/guide/' }
@@ -44,6 +45,7 @@ export default defineConfig({
     sidebar: {
       '/cs/': generateSectionSidebar('cs'),
       '/math/': generateSectionSidebar('math'),
+      '/drawing/': generateSectionSidebar('drawing'),
       '/english/': generateSectionSidebar('english'),
       '/resources/': generateSectionSidebar('resources'),
       '/guide/': generateSectionSidebar('guide')

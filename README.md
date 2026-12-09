@@ -4,6 +4,7 @@
 
 - 💻 **计算机 / 编程开发**（`docs/cs/`）
 - 📐 **数学 / 理工科基础**（`docs/math/`，原生支持 LaTeX / MathJax 公式）
+- 📏 **工程制图 / 机械制图**（`docs/drawing/`，含螺纹画法、国标标记与习题精讲）
 - 📖 **英语 / 外语学习**（`docs/english/`）
 - 🗂️ **资料附件与网站导航**（`docs/resources/` & `docs/public/files/`，内置 `<FileCard>` 与 `<PdfViewer>`）
 
