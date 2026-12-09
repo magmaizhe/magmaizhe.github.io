@@ -15,7 +15,12 @@ export default defineConfig({
 
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${normalizedBase}favicon.svg` }],
-    ['meta', { name: 'theme-color', content: '#3b5bdb' }]
+    ['meta', { name: 'theme-color', content: '#3b5bdb' }],
+    [
+      'script',
+      {},
+      `try{if(localStorage.getItem('study-hub-sidebar-collapsed')==='true'){document.documentElement.classList.add('sidebar-collapsed')}}catch{}`
+    ]
   ],
 
   markdown: {

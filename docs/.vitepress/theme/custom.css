@@ -114,3 +114,154 @@
   line-height: 1.6;
   color: var(--vp-c-text-2);
 }
+
+/* ==========================================================================
+   Collapsible Desktop Sidebar (>= 960px)
+   ========================================================================== */
+.sidebar-nav-toggle,
+.sidebar-edge-toggle {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  /* Top navbar compact toggle button (right next to Search) */
+  .sidebar-nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin-left: 18px;
+    margin-right: 0;
+    border-radius: 8px;
+    border: 1px solid var(--vp-c-divider);
+    background-color: var(--vp-c-bg-alt);
+    color: var(--vp-c-text-2);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .VPNavBar.has-sidebar .VPNavBarSearch {
+    padding-left: 12px !important;
+  }
+
+  .sidebar-nav-toggle:hover {
+    color: var(--vp-c-brand-1);
+    border-color: var(--vp-c-brand-1);
+    background-color: var(--vp-c-brand-soft);
+  }
+
+  /* Left-edge vertical pull-tab hugging the sidebar border */
+  .sidebar-edge-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 50%;
+    left: var(--vp-sidebar-width);
+    transform: translateY(-50%);
+    z-index: 26;
+    width: 22px;
+    height: 54px;
+    padding: 0;
+    border: 1px solid var(--vp-c-divider);
+    border-left: none;
+    border-radius: 0 10px 10px 0;
+    background-color: var(--vp-c-bg-elv);
+    color: var(--vp-c-text-2);
+    box-shadow: 2px 0 8px rgba(15, 23, 42, 0.08);
+    cursor: pointer;
+    transition:
+      left 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      width 0.18s ease,
+      color 0.18s ease,
+      border-color 0.18s ease,
+      background-color 0.18s ease;
+  }
+
+  .sidebar-edge-toggle:hover {
+    width: 26px;
+    color: var(--vp-c-brand-1);
+    border-color: var(--vp-c-brand-1);
+    background-color: var(--vp-c-bg);
+  }
+
+  .sidebar-edge-toggle.collapsed {
+    left: 0 !important;
+  }
+
+  /* Smooth transitions for sidebar & main layout */
+  .VPSidebar {
+    transition:
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.22s ease !important;
+  }
+
+  .VPContent.has-sidebar,
+  .VPLocalNav.has-sidebar,
+  .VPNavBar.has-sidebar .content,
+  .VPNavBar.has-sidebar .divider {
+    transition: padding-left 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Collapsed state layout overrides */
+  html.sidebar-collapsed .VPSidebar {
+    transform: translateX(-100%) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  html.sidebar-collapsed .VPContent.has-sidebar {
+    padding-left: 0 !important;
+  }
+
+  html.sidebar-collapsed .VPLocalNav.has-sidebar {
+    padding-left: 0 !important;
+  }
+
+  html.sidebar-collapsed .VPNavBar.has-sidebar {
+    background-color: var(--vp-nav-bg-color) !important;
+  }
+
+  html.sidebar-collapsed .VPNavBar.has-sidebar .title {
+    width: auto !important;
+    padding: 0 24px 0 32px !important;
+  }
+
+  html.sidebar-collapsed .VPNavBarTitle.has-sidebar .title {
+    border-bottom-color: transparent !important;
+  }
+
+  html.sidebar-collapsed .VPNavBar.has-sidebar .content {
+    padding-left: 176px !important;
+  }
+
+  html.sidebar-collapsed .VPNavBar.has-sidebar .divider {
+    padding-left: 0 !important;
+  }
+
+  /* Give document prose & tables comfortable extra breathing room when collapsed */
+  html.sidebar-collapsed .VPDoc.has-sidebar .content-container {
+    max-width: 860px !important;
+  }
+}
+
+@media (min-width: 1440px) {
+  .sidebar-edge-toggle {
+    left: calc((100% - (var(--vp-layout-max-width) - 64px)) / 2 + var(--vp-sidebar-width) - 32px);
+  }
+
+  html.sidebar-collapsed .VPContent.has-sidebar {
+    padding-left: calc((100vw - var(--vp-layout-max-width)) / 2) !important;
+  }
+
+  html.sidebar-collapsed .VPNavBar.has-sidebar .title {
+    padding-left: max(32px, calc((100% - (var(--vp-layout-max-width) - 64px)) / 2)) !important;
+  }
+
+  html.sidebar-collapsed .VPNavBar.has-sidebar .content {
+    padding-left: calc((100vw - var(--vp-layout-max-width)) / 2 + 176px) !important;
+  }
+}
