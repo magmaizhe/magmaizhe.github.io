@@ -1,0 +1,116 @@
+:root {
+  --vp-c-brand-1: #3b5bdb;
+  --vp-c-brand-2: #364fc7;
+  --vp-c-brand-3: #4c6ef5;
+  --vp-c-brand-soft: rgba(59, 91, 219, 0.12);
+
+  --vp-font-family-base: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(135deg, #3b5bdb 0%, #0b7285 60%, #099268 100%);
+  --vp-home-hero-image-background-image: radial-gradient(circle at 50% 50%, rgba(59, 91, 219, 0.22), rgba(11, 114, 133, 0.08) 55%, transparent 72%);
+  --vp-home-hero-image-filter: blur(44px);
+}
+
+.dark {
+  --vp-c-brand-1: #748ffc;
+  --vp-c-brand-2: #91a7ff;
+  --vp-c-brand-3: #5c7cfa;
+  --vp-c-brand-soft: rgba(116, 143, 252, 0.16);
+  --vp-c-bg: #11151f;
+  --vp-c-bg-soft: #171c28;
+  --vp-c-bg-elv: #1c2230;
+  --vp-home-hero-name-background: linear-gradient(135deg, #91a7ff 0%, #3bc9db 60%, #38d9a9 100%);
+}
+
+/* Home feature cards polish */
+.VPFeature {
+  border-radius: 14px !important;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.VPFeature:hover {
+  transform: translateY(-2px);
+  border-color: var(--vp-c-brand-1) !important;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+/* MathJax SVG polish for light/dark modes and mobile overflow */
+.vp-doc mjx-container {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}
+
+.vp-doc mjx-container[jax='SVG'] > svg {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.vp-doc mjx-container[display='true'] {
+  display: block;
+  margin: 1.2em 0;
+  padding: 0.4em 0;
+  text-align: center;
+}
+
+/* Clean readable Chinese typography */
+.vp-doc p,
+.vp-doc li {
+  line-height: 1.8;
+}
+
+.vp-doc blockquote {
+  border-left-width: 3px;
+  border-left-color: var(--vp-c-brand-1);
+  background: var(--vp-c-bg-soft);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 16px;
+}
+
+.vp-doc table {
+  display: table;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Subtle section tags on hub pages */
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 16px 0 24px;
+}
+
+.subject-card {
+  display: block;
+  padding: 16px 18px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  text-decoration: none !important;
+  color: inherit !important;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.subject-card:hover {
+  border-color: var(--vp-c-brand-1);
+  transform: translateY(-2px);
+}
+
+.subject-card h3 {
+  margin: 0 0 6px !important;
+  font-size: 16px !important;
+  border: 0 !important;
+  padding: 0 !important;
+  color: var(--vp-c-text-1);
+}
+
+.subject-card p {
+  margin: 0 !important;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--vp-c-text-2);
+}

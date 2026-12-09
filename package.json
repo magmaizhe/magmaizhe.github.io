@@ -1,0 +1,17 @@
+{
+  "name": "study-hub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "个人学习资料库（VitePress + GitHub Pages）",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "markdown-it-mathjax3": "^4.3.2",
+    "vitepress": "^1.6.3",
+    "vue": "^3.5.13"
+  }
+}

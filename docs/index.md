@@ -1,0 +1,69 @@
+---
+layout: home
+
+hero:
+  name: Study Hub
+  text: 个人学习资料与知识库
+  tagline: 系统沉淀计算机、数学理工与英语学习笔记，支持公式渲染、代码高亮、全文检索与附件资料归档。
+  image:
+    src: /logo.svg
+    alt: Study Hub Logo
+  actions:
+    - theme: brand
+      text: 浏览计算机笔记
+      link: /cs/
+    - theme: alt
+      text: 数学理工
+      link: /math/
+    - theme: alt
+      text: 英语外语
+      link: /english/
+    - theme: alt
+      text: 资料与部署指南
+      link: /guide/how-to-organize
+
+features:
+  - icon: 💻
+    title: 计算机 / 编程开发
+    details: 涵盖算法与数据结构、编程语言、开发工具、计算机系统与项目复盘，自带语法高亮与行号。
+    link: /cs/
+    linkText: 进入计算机板块
+  - icon: 📐
+    title: 数学 / 理工科基础
+    details: 涵盖微积分、线性代数、概率统计与理工基础，原生支持 LaTeX 数学公式与推导整理。
+    link: /math/
+    linkText: 进入数学板块
+  - icon: 📖
+    title: 英语 / 外语学习
+    details: 词汇短语积累、外刊长难句拆解、写作模板与听力笔记，方便随时检索和复习巩固。
+    link: /english/
+    linkText: 进入英语板块
+  - icon: 🗂️
+    title: 附件资料与网站导航
+    details: 集中存放 PDF 讲义、PPT 课件、图片资料与高频学习网站，支持在线预览与一键下载。
+    link: /resources/
+    linkText: 打开资料中心
+---
+
+## 快速使用约定
+
+<NavCards :items="[
+  {
+    title: '自动目录归档',
+    badge: '零配置',
+    desc: '在对应学科目录新增 Markdown 文件，侧边栏会自动读取标题并生成导航，无需手动改配置。',
+    link: '/guide/how-to-organize'
+  },
+  {
+    title: '全站本地检索',
+    badge: 'Ctrl + K',
+    desc: '按 Ctrl + K（或点击顶部搜索栏）即可快速检索全站所有学科的笔记内容、公式标题与词汇。',
+    link: '/resources/bookmarks'
+  },
+  {
+    title: '附件与 PDF 预览',
+    badge: '多格式',
+    desc: '支持将 PDF、PPT、Word、压缩包等存入资料库，在笔记中以卡片或内嵌阅读器展示。',
+    link: '/resources/files'
+  }
+]" />
