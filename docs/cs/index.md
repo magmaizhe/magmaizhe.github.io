@@ -11,6 +11,12 @@ order: 1
 
 <NavCards :items="[
   {
+    title: 'C语言程序设计（何钦铭第4版）',
+    badge: '第5~7章复习',
+    desc: '函数、数据类型与表达式、数组与字符串完整知识点、代码模板及12道考前自测题。',
+    link: '/cs/c-programming/'
+  },
+  {
     title: '算法与数据结构',
     badge: 'Algorithms',
     desc: '经典题型模板、复杂度分析、刷题复盘与代码实现。',

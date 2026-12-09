@@ -45,6 +45,23 @@ features:
     linkText: 打开资料中心
 ---
 
+## 近期重点复习
+
+<NavCards :items="[
+  {
+    title: 'C语言第5~7章详细复习笔记',
+    badge: '何钦铭第4版',
+    desc: '涵盖第5章函数、第6章数据类型和表达式、第7章数组与字符串，附必背代码模板与考前自测题。',
+    link: '/cs/c-programming/'
+  },
+  {
+    title: '第5~7章考前自测与20条红线',
+    badge: '考前刷题',
+    desc: '12道高仿小测模拟题（支持点击折叠对答案）+ 考前5分钟防丢分急救清单。',
+    link: '/cs/c-programming/quiz-checklist'
+  }
+]" />
+
 ## 快速使用约定
 
 <NavCards :items="[
