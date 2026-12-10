@@ -17,11 +17,17 @@ const DEFAULT_DIR_LABELS: Record<string, { title: string; order: number }> = {
   probability: { title: '概率论与数理统计', order: 30 },
   discrete: { title: '离散数学', order: 40 },
   physics: { title: '大学物理 / 理工基础', order: 50 },
-  // Engineering Drawing
-  threads: { title: '螺纹与常用标准件', order: 10 },
-  views: { title: '视图与机件表达方法', order: 20 },
-  tolerances: { title: '公差配合与技术要求', order: 30 },
-  assemblies: { title: '零件图与装配图', order: 40 },
+  // Engineering Drawing (谭建荣《图学基础教程》第3版)
+  ch01: { title: '第1章 绪论', order: 10 },
+  ch02: { title: '第2章 仪器作图与徒手作图基础', order: 20 },
+  ch03: { title: '第3章 计算机绘图基础', order: 30 },
+  ch04: { title: '第4章 投影理论基础', order: 40 },
+  ch05: { title: '第5章 组合体与实体造型', order: 50 },
+  ch06: { title: '第6章 工程图表达基础', order: 60 },
+  ch07: { title: '第7章 工程图的绘制与阅读', order: 70 },
+  ch08: { title: '第8章 工程数据常用图形表达方法', order: 80 },
+  ch09: { title: '第9章 外观设计中的图形处理方法', order: 90 },
+  ch10: { title: '第10章 计算机辅助设计绘图基础', order: 100 },
   // English
   vocabulary: { title: '词汇与短语积累', order: 10 },
   reading: { title: '阅读与长难句', order: 20 },
