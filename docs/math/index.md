@@ -11,7 +11,13 @@ order: 1
 
 <NavCards :items="[
   {
-    title: '微积分 / 高等数学',
+    title: '微积分第4章习题课与定积分应用（12-14）',
+    badge: '最新整理',
+    desc: '童雯雯老师 2026-12-14 第3-5节全套课堂习题：凑微分、指定换元、分部积分（含P18勘误）、有理/三角/无理函数积分与面积体积应用。',
+    link: '/math/calculus/ch04-exercises-2026-12-14'
+  },
+  {
+    title: '微积分 / 高等数学常用公式速查',
     badge: 'Calculus',
     desc: '极限、导数、泰勒展开、积分公式速查与典型例题。',
     link: '/math/calculus/formulas'
