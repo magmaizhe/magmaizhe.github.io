@@ -57,6 +57,18 @@ features:
 
 <NavCards :items="[
   {
+    title: '第8章 & 作业9 在线实战刷题',
+    badge: '12-21 在线做题',
+    desc: '精选判断/单选/读程序/程序填空在线作答自动核对 + 12道必手敲指针函数与编程大题框架。',
+    link: '/cs/c-programming/ch08-practice'
+  },
+  {
+    title: '第8章：指针详细复习笔记',
+    badge: '本周小测重点',
+    desc: '按何钦铭第4版 8.1~8.5 节完整展开，含 swap1/2/3、指针算术、字符串与动态内存模板。',
+    link: '/cs/c-programming/ch08-pointers'
+  },
+  {
     title: '微积分第4章不定积分习题课与定积分应用',
     badge: '12-14 最新',
     desc: '童雯雯老师 2026-12-14 第3-5节完整习题整理：7大模块全解、一题多解对比、课后留白补全验算与P18笔误勘误。',
@@ -75,16 +87,10 @@ features:
     link: '/drawing/ch07/homework-and-checklist'
   },
   {
-    title: 'C语言第5~7章详细复习笔记',
+    title: 'C语言第5~8章详细复习笔记',
     badge: '何钦铭第4版',
-    desc: '涵盖第5章函数、第6章数据类型和表达式、第7章数组与字符串，附必背代码模板与考前自测题。',
+    desc: '涵盖第5章函数、第6章数据类型和表达式、第7章数组与第8章指针，附代码模板与考前自测题。',
     link: '/cs/c-programming/'
-  },
-  {
-    title: '第5~7章考前自测与20条红线',
-    badge: '考前刷题',
-    desc: '12道高仿小测模拟题（支持点击折叠对答案）+ 考前5分钟防丢分急救清单。',
-    link: '/cs/c-programming/quiz-checklist'
   }
 ]" />
 
