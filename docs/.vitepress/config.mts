@@ -19,7 +19,7 @@ export default defineConfig({
     [
       'script',
       {},
-      `try{if(localStorage.getItem('study-hub-sidebar-collapsed')==='true'){document.documentElement.classList.add('sidebar-collapsed')}}catch{}`
+      `try{if(localStorage.getItem('study-hub-sidebar-collapsed')==='true'){document.documentElement.classList.add('sidebar-collapsed')}var p=location.pathname;if(localStorage.getItem('study-hub-nav-collapsed')==='true'&&p!==${JSON.stringify(normalizedBase)}&&p!==${JSON.stringify(`${normalizedBase}index.html`)}){document.documentElement.classList.add('nav-collapsed')}}catch{}`
     ]
   ],
 

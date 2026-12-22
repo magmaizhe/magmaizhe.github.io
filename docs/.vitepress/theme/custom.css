@@ -116,23 +116,137 @@
 }
 
 /* ==========================================================================
-   Collapsible Desktop Sidebar (>= 960px)
+   Collapsible Desktop Sidebar & Top Bar
    ========================================================================== */
+.nav-layout-toggles {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
 .sidebar-nav-toggle,
 .sidebar-edge-toggle {
   display: none;
 }
 
+/* Top bar toggle button inside navbar (available on both mobile and desktop) */
+.nav-top-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-right: 4px;
+  border-radius: 8px;
+  border: 1px solid var(--vp-c-divider);
+  background-color: var(--vp-c-bg-alt);
+  color: var(--vp-c-text-2);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-top-toggle:hover {
+  color: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+  background-color: var(--vp-c-brand-soft);
+}
+
+/* Top-edge horizontal pull-tab (mobile: only visible when collapsed; desktop: always visible) */
+.top-edge-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 31;
+  width: 54px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid var(--vp-c-divider);
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  background-color: var(--vp-c-bg-elv);
+  color: var(--vp-c-text-2);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  cursor: pointer;
+  transition:
+    top 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    left 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.top-edge-toggle:hover {
+  height: 24px;
+  color: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+  background-color: var(--vp-c-bg);
+}
+
+.top-edge-toggle.collapsed {
+  display: flex;
+  top: 0 !important;
+}
+
+/* Smooth transitions for top bar collapse */
+.VPNav,
+.VPLocalNav {
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease;
+}
+
+/* Top bar collapsed state (all viewports) */
+html.nav-collapsed .VPNav {
+  transform: translateY(-100%) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+@media (max-width: 959px) {
+  html.nav-collapsed .VPNav {
+    height: 0 !important;
+    overflow: hidden !important;
+  }
+}
+
+html.nav-collapsed .VPLocalNav {
+  transform: translateY(-100%) !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  padding-top: 0 !important;
+  overflow: hidden !important;
+  border-bottom-width: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+html.nav-collapsed .vp-doc :is(h1, h2, h3, h4, h5, h6) {
+  scroll-margin-top: 24px !important;
+}
+
 @media (min-width: 960px) {
-  /* Top navbar compact toggle button (right next to Search) */
+  .nav-layout-toggles {
+    margin-left: 16px;
+  }
+
+  .nav-top-toggle {
+    margin-right: 0;
+  }
+
+  /* Top navbar compact sidebar toggle button */
   .sidebar-nav-toggle {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: 34px;
     height: 34px;
-    margin-left: 18px;
-    margin-right: 0;
     border-radius: 8px;
     border: 1px solid var(--vp-c-divider);
     background-color: var(--vp-c-bg-alt);
@@ -143,13 +257,23 @@
   }
 
   .VPNavBar.has-sidebar .VPNavBarSearch {
-    padding-left: 12px !important;
+    padding-left: 10px !important;
   }
 
   .sidebar-nav-toggle:hover {
     color: var(--vp-c-brand-1);
     border-color: var(--vp-c-brand-1);
     background-color: var(--vp-c-brand-soft);
+  }
+
+  /* Top-edge pull-tab on desktop: flush under VPNav (or VPLocalNav on 960px~1279px) */
+  .top-edge-toggle {
+    display: flex;
+    top: var(--vp-nav-height);
+  }
+
+  .top-edge-toggle.with-sidebar {
+    left: calc(50% + var(--vp-sidebar-width) / 2);
   }
 
   /* Left-edge vertical pull-tab hugging the sidebar border */
@@ -195,17 +319,37 @@
   .VPSidebar {
     transition:
       transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.22s ease !important;
+      opacity 0.22s ease,
+      padding-top 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
   }
 
-  .VPContent.has-sidebar,
+  .VPContent,
   .VPLocalNav.has-sidebar,
   .VPNavBar.has-sidebar .content,
   .VPNavBar.has-sidebar .divider {
-    transition: padding-left 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    transition:
+      padding-left 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      padding-top 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  /* Collapsed state layout overrides */
+  /* Top bar collapsed overrides on desktop */
+  html.nav-collapsed .VPContent {
+    padding-top: 0 !important;
+  }
+
+  html.nav-collapsed .VPSidebar {
+    padding-top: 20px !important;
+  }
+
+  html.nav-collapsed .VPSidebar .curtain {
+    display: none !important;
+  }
+
+  html.nav-collapsed .VPDoc .aside-container {
+    padding-top: 32px !important;
+  }
+
+  /* Left sidebar collapsed overrides */
   html.sidebar-collapsed .VPSidebar {
     transform: translateX(-100%) !important;
     opacity: 0 !important;
@@ -248,9 +392,20 @@
   }
 }
 
+/* On 960px~1279px where VPLocalNav ("本页目录 >") sits below VPNav, attach top-edge tab cleanly under it */
+@media (min-width: 960px) and (max-width: 1279px) {
+  .Layout:has(.VPLocalNav:not(.empty)) .top-edge-toggle:not(.collapsed) {
+    top: calc(var(--vp-nav-height) + 48px);
+  }
+}
+
 @media (min-width: 1440px) {
   .sidebar-edge-toggle {
     left: calc((100% - (var(--vp-layout-max-width) - 64px)) / 2 + var(--vp-sidebar-width) - 32px);
+  }
+
+  .top-edge-toggle.with-sidebar {
+    left: calc(50% + var(--vp-sidebar-width) / 2);
   }
 
   html.sidebar-collapsed .VPContent.has-sidebar {
