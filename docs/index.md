@@ -58,8 +58,8 @@ features:
 <NavCards :items="[
   {
     title: '第8章 & 作业9 在线实战刷题',
-    badge: '12-21 在线做题',
-    desc: '精选判断/单选/读程序/程序填空在线作答自动核对 + 12道必手敲指针函数与编程大题框架。',
+    badge: 'GCC 在线判题',
+    desc: '41道判断/单选/填空在线核对 + 12道函数与编程大题支持网页写 C 代码一键提交 GCC 自动判对错！',
     link: '/cs/c-programming/ch08-practice'
   },
   {

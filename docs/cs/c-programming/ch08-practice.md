@@ -4,6 +4,8 @@ order: 60
 ---
 
 <script setup>
+import { ch08CodingProblems as cp } from './ch08-coding-problems'
+
 const q = {
   // 单选题选项
   c2_2: [
@@ -162,7 +164,7 @@ const q = {
 
 > **使用方式**：作业 9 在 PTA 已截止，这里把去重提纯后的**高含金量核心题**全部做成了可在线交互练习的版本。
 > - **第一 ~ 五部分（判断 / 单选 / 读程序填空 / 程序填空 / 多文件填空）**：直接点选或输入代码点击 **「核对答案」**，自动判分并显示解析，点 **「重做本题」** 可反复刷！
-> - **第六部分（函数题 & 编程大题）**：附完整裁判测试程序框架（点代码块右上角一键复制即可本地编译测试），思路提示与参考代码默认折叠不剧透。
+> - **第六部分（函数题 & 编程大题 — 支持在线写代码 + GCC 自动判题！）**：直接像 PTA 一样在网页编辑器里写代码，点 **「提交评测」**（或按 `Ctrl + Enter`）即可由真实 **GCC 15** 编译器自动跑完所有样例与边界测试点，返回 `AC / WA / CE / RE / TLE` 及详细对比；支持自定义输入试运行和自动保存草稿，参考代码默认隐藏不剧透。
 > - 忘记概念时可随时切回 [第8章 指针详细知识点](/cs/c-programming/ch08-pointers)。
 
 ---
@@ -1057,466 +1059,73 @@ int main(void)
 
 ---
 
-## 六、必手敲函数题（8 题）与编程大题（4 题）
-
-> **刷题方法**：点击每题代码框右上角「复制」按钮，贴到本地编译器（Dev-C++ / VS Code）自己补完代码并跑通样例，写完再展开折叠栏核对思路和参考代码！
-
-### 函数题 1（`6-6`）：拆分实数的整数与小数部分
-
-- **要求**：将实数 `x`（`0 <= x < 10000`）拆分为整数部分 `*intpart` 与小数部分 `*fracpart`。
-- **样例**：输入 `2.718` → 输出 `The integer part is 2` / `The fractional part is 0.718`
-
-```c
-#include <stdio.h>
-
-void splitfloat(float x, int *intpart, float *fracpart);
-
-int main(void)
-{
-    float x, fracpart;
-    int intpart;
-    scanf("%f", &x);
-    splitfloat(x, &intpart, &fracpart);
-    printf("The integer part is %d\n", intpart);
-    printf("The fractional part is %g\n", fracpart);
-    return 0;
-}
-
-/* 请在下面实现 splitfloat 函数 */
-```
-
-::: details 查看参考代码与坑点
-```c
-void splitfloat(float x, int *intpart, float *fracpart)
-{
-    *intpart = (int)x;
-    *fracpart = x - *intpart;
-}
-```
-- **坑点**：别漏写解引用符号 `*`，也别写成 `intpart = (int)x`。
-:::
-
----
-
-### 函数题 2（`6-4`）：使用函数的选择法排序
-
-- **要求**：用选择法将数组 `a` 中 `n` 个元素按升序排列。
-- **样例**：输入 `4` / `5 1 7 6` → 输出 `After sorted the array is: 1 5 6 7`
-
-```c
-#include <stdio.h>
-#define MAXN 10
-
-void sort(int a[], int n);
-
-int main(void)
-{
-    int i, n, a[MAXN];
-    scanf("%d", &n);
-    for (i = 0; i < n; i++) scanf("%d", &a[i]);
-    sort(a, n);
-    printf("After sorted the array is:");
-    for (i = 0; i < n; i++) printf(" %d", a[i]);
-    printf("\n");
-    return 0;
-}
-
-/* 请在下面实现 sort 函数 */
-```
-
-::: details 查看参考代码
-```c
-void sort(int a[], int n)
-{
-    int i, j, idx, t;
-    for (i = 0; i < n - 1; i++) {
-        idx = i;
-        for (j = i + 1; j < n; j++) {
-            if (a[j] < a[idx]) idx = j;
-        }
-        t = a[i]; a[i] = a[idx]; a[idx] = t;
-    }
-}
-```
-:::
-
----
-
-### 函数题 3（`6-5`）：数组循环右移
-
-- **要求**：数组 `a` 存有 `n`（`> 0`）个整数，循环右移 `m`（`>= 0`）个位置，结果仍存于 `a[]`。
-- **样例**：输入 `6 2` / `1 2 3 4 5 6` → 输出 `5 6 1 2 3 4`
-
-```c
-#include <stdio.h>
-#define MAXN 10
-
-void ArrayShift(int a[], int n, int m);
-
-int main(void)
-{
-    int a[MAXN], n, m, i;
-    scanf("%d %d", &n, &m);
-    for (i = 0; i < n; i++) scanf("%d", &a[i]);
-    ArrayShift(a, n, m);
-    for (i = 0; i < n; i++) {
-        if (i != 0) printf(" ");
-        printf("%d", a[i]);
-    }
-    printf("\n");
-    return 0;
-}
-
-/* 请在下面实现 ArrayShift 函数 */
-```
-
-::: details 看一点思路提示
-1. 第一件事一定是 **`m = m % n;`**（防止 `m >= n`！）。
-2. 可以用临时数组 `tmp[(i + m) % n] = a[i]` 再拷回，或者做 `m` 次“每次右移 1 位”，也可以用“三次局部逆序法”原地 $O(1)$ 空间完成！
-:::
-
-::: details 查看参考代码（推荐三次逆序 / 辅助数组两种写法）
-```c
-/* 写法一：直观好写不易错 */
-void ArrayShift(int a[], int n, int m)
-{
-    int tmp[100], i;
-    m %= n;
-    for (i = 0; i < n; i++) {
-        tmp[(i + m) % n] = a[i];
-    }
-    for (i = 0; i < n; i++) {
-        a[i] = tmp[i];
-    }
-}
-```
-:::
-
----
-
-### 函数题 4（`6-8`）：使用函数实现字符串部分复制（`strmcpy`）
-
-- **要求**：将 `t` 中从第 `m` 个字符（1-based）开始的全部字符复制到 `s` 中；若 `m` 超过字符串长度，则 `s` 为空串。
-- **样例**：输入 `7` / `happy new year` → 输出 `new year`
-
-```c
-#include <stdio.h>
-#define MAXN 20
-
-void strmcpy(char *t, int m, char *s);
-
-int main(void)
-{
-    char t[MAXN], s[MAXN];
-    int m, i = 0;
-    scanf("%d\n", &m);
-    while ((t[i] = getchar()) != '\n' && i < MAXN - 1) i++;
-    t[i] = '\0';
-    strmcpy(t, m, s);
-    printf("%s\n", s);
-    return 0;
-}
-
-/* 请在下面实现 strmcpy 函数 */
-```
-
-::: details 看一点思路提示
-先算 `t` 的长度 `len`（或者让 `t` 往后走 `m - 1` 步时边走边检查是否碰到 `'\0'`）。若 `m <= 0` 或 `m > len`，直接 `*s = '\0'; return;`！
-:::
-
-::: details 查看参考代码
-```c
-void strmcpy(char *t, int m, char *s)
-{
-    int len = 0;
-    while (t[len] != '\0') len++;
-    if (m <= 0 || m > len) {
-        *s = '\0';
-        return;
-    }
-    t += m - 1;
-    while (*t != '\0') {
-        *s++ = *t++;
-    }
-    *s = '\0';
-}
-```
-:::
-
----
-
-### 函数题 5（`6-10`）：删除指定字符（`delchar`）
-
-- **要求**：将字符串 `str` 中出现的所有字符 `c` 原地删除。
-- **样例**：输入 `a` / `happy new year` → 输出 `hppy new yer`
-
-```c
-#include <stdio.h>
-#define MAXN 20
-
-void delchar(char *str, char c);
-
-int main(void)
-{
-    char str[MAXN], c;
-    int i = 0;
-    scanf("%c\n", &c);
-    while ((str[i] = getchar()) != '\n' && i < MAXN - 1) i++;
-    str[i] = '\0';
-    delchar(str, c);
-    printf("%s\n", str);
-    return 0;
-}
-
-/* 请在下面实现 delchar 函数 */
-```
-
-::: details 查看参考代码
-```c
-void delchar(char *str, char c)
-{
-    char *p = str, *q = str;
-    while (*p != '\0') {
-        if (*p != c) {
-            *q++ = *p;
-        }
-        p++;
-    }
-    *q = '\0';
-}
-```
-:::
-
----
-
-### 函数题 6（`6-11`）：字符串的连接（`str_cat`）
-
-- **要求**：将字符串 `t` 拼接到 `s` 末尾，并**返回 `s` 的首地址**。
-- **样例**：输入 `abc` / `def` → 输出两行 `abcdef`
-
-```c
-#include <stdio.h>
-#define MAXS 10
-
-char *str_cat(char *s, char *t);
-
-int main(void)
-{
-    char str1[MAXS + MAXS], str2[MAXS], *p;
-    scanf("%s%s", str1, str2);
-    p = str_cat(str1, str2);
-    printf("%s\n%s\n", p, str1);
-    return 0;
-}
-
-/* 请在下面实现 str_cat 函数 */
-```
-
-::: details 查看参考代码与坑点
-```c
-char *str_cat(char *s, char *t)
-{
-    char *p = s;          /* 必须保留原首地址 s 用于返回！ */
-    while (*p != '\0') p++;
-    while (*t != '\0') {
-        *p++ = *t++;
-    }
-    *p = '\0';
-    return s;
-}
-```
-- **常见错误**：直接拿形参 `s++` 往后走，最后 `return s;` 返回的就变成了末尾的空串！
-:::
-
----
-
-### 函数题 7（`6-12`）：纯指针实现字符串逆序
-
-- **要求**：对 `p` 指向的字符串原地逆序。**禁止定义任何数组，禁止调用任何字符串库函数！**
-- **样例**：输入 `Hello World!` → 输出 `!dlroW olleH`
-
-```c
-#include <stdio.h>
-#define MAXS 20
-
-void f(char *p);
-
-int main(void)
-{
-    char s[MAXS];
-    int i = 0;
-    while ((s[i] = getchar()) != '\n' && i < MAXS - 1) i++;
-    s[i] = '\0';
-    f(s);
-    printf("%s\n", s);
-    return 0;
-}
-
-/* 请在下面实现 f 函数（禁数组、禁 <string.h>） */
-```
-
-::: details 查看参考代码
-```c
-void f(char *p)
-{
-    char *q = p, ch;
-    if (*p == '\0') return;  /* 防止空串时 q-- 越界 */
-    while (*q != '\0') q++;
-    q--;
-    while (p < q) {
-        ch = *p;
-        *p = *q;
-        *q = ch;
-        p++;
-        q--;
-    }
-}
-```
-:::
-
----
-
-### 函数题 8（`6-5`）：判断回文字符串（`palindrome`）
-
-- **要求**：若是回文返回 `true`，否则返回 `false`。
-- **样例**：`thisistrueurtsisiht` → `Yes`；`thisisnottrue` → `No`
-
-```c
-#include <stdio.h>
-#include <string.h>
-#define MAXN 20
-
-typedef enum { false, true } bool;
-bool palindrome(char *s);
-
-int main(void)
-{
-    char s[MAXN];
-    scanf("%s", s);
-    if (palindrome(s) == true) printf("Yes\n");
-    else printf("No\n");
-    return 0;
-}
-
-/* 请在下面实现 palindrome 函数 */
-```
-
-::: details 查看参考代码
-```c
-bool palindrome(char *s)
-{
-    char *p = s, *q = s + strlen(s) - 1;
-    while (p < q) {
-        if (*p != *q) return false;
-        p++;
-        q--;
-    }
-    return true;
-}
-```
-:::
-
----
-
-### 编程大题精选（4 题）
-
-#### 编程题 1（`7-1`）：输出学生成绩（动态内存分配必练！）
-- **要求**：第 1 行输入正整数 `N`，第 2 行输入 `N` 个成绩（空格分隔），**使用 `malloc` 或 `calloc` 动态分配内存**，输出平均成绩、最高成绩、最低成绩（均保留 2 位小数），最后 `free`。
-- **样例输入**：`3` / `85 90 95`
-- **样例输出**：
-  ```text
-  average = 90.00
-  max = 95.00
-  min = 85.00
-  ```
-
-::: details 查看参考代码
-（完整模板已写在 [第8章 8.5 节](/cs/c-programming/ch08-pointers#_2-标准安全使用四步模板-pta-7-1-必背)，注意 `max = min = p[0]` 不要初始化成 `0`！）
-:::
-
-#### 编程题 2（`7-3`）：字符串排序
-- **要求**：输入 5 个由空格分隔的非空字符串（每个长度 `< 80`），按字典序从小到大排序输出，第一行输出 `After sorted:`，之后每行一个字符串。
-- **样例输入**：`red yellow blue black white`
-- **样例输出**：`After sorted:` / `black` / `blue` / `red` / `white` / `yellow`
-
-::: details 查看参考代码
-```c
-#include <stdio.h>
-#include <string.h>
-
-int main(void)
-{
-    char s[5][80], tmp[80];
-    int i, j;
-    for (i = 0; i < 5; i++) scanf("%s", s[i]);
-
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 4 - i; j++) {
-            if (strcmp(s[j], s[j + 1]) > 0) {
-                strcpy(tmp, s[j]);
-                strcpy(s[j], s[j + 1]);
-                strcpy(s[j + 1], tmp);
-            }
-        }
-    }
-    printf("After sorted:\n");
-    for (i = 0; i < 5; i++) printf("%s\n", s[i]);
-    return 0;
-}
-```
-:::
-
-#### 编程题 3（`7-4`）：IP 地址转换
-- **要求**：将 32 位二进制字符串转换为点分十进制 IP 地址（4 段每段 8 位，用 `.` 隔开）。
-- **样例输入**：`11001100100101000001010101110010`
-- **样例输出**：`204.148.21.114`
-
-::: details 查看参考代码
-```c
-#include <stdio.h>
-
-int main(void)
-{
-    char s[40];
-    int i, j, val;
-    scanf("%s", s);
-    for (i = 0; i < 4; i++) {
-        val = 0;
-        for (j = 0; j < 8; j++) {
-            val = val * 2 + (s[i * 8 + j] - '0');
-        }
-        if (i > 0) printf(".");
-        printf("%d", val);
-    }
-    printf("\n");
-    return 0;
-}
-```
-:::
-
-#### 编程题 4（`7-5`）：找最长的字符串
-- **要求**：第 1 行正整数 `N`，随后 `N` 行每行一个长度 `< 80` 的非空字符串，输出最长的字符串（长度相同时输出先输入的），格式：`The longest is: 最长的字符串`。
-- **样例输入**：`5` / `li` `wang` `zhang` `jin` `xiang` → **输出**：`The longest is: zhang`
-
-::: details 查看参考代码
-```c
-#include <stdio.h>
-#include <string.h>
-
-int main(void)
-{
-    int n, i;
-    char s[80], longest[80];
-    scanf("%d", &n);
-    scanf("%s", longest);
-    for (i = 1; i < n; i++) {
-        scanf("%s", s);
-        if (strlen(s) > strlen(longest)) { /* 严格大于，保证等长保留先输入的 */
-            strcpy(longest, s);
-        }
-    }
-    printf("The longest is: %s\n", longest);
-    return 0;
-}
-```
-:::
+## 六、在线编程评测：必敲函数题（8 题）与编程大题（4 题）
+
+> **在线判题说明**：
+> - **函数题**只需补全给定函数（无需写 `main()`），点击「查看裁判测试程序样例」可看裁判怎么调用你。
+> - **编程题**需编写包含 `main()` 的完整 C 程序，用标准 `scanf` / `printf` 读写数据。
+> - 编辑器支持 `Tab` 缩进、换行自动缩进、`Ctrl + Enter` 快捷提交，并会在本地自动保存你的代码草稿；遇到段错误或死循环会自动捕获报 `RE` / `TLE`。
+
+### 函数题（8 题）
+
+<CodeJudge v-bind="cp.p6_6">
+实现函数 `void splitfloat(float x, int *intpart, float *fracpart)`，将实数 `x`（`0 <= x < 10000`）拆分为整数部分 `*intpart` 与小数部分 `*fracpart`。  
+**样例**：输入 `2.718` → 输出 `The integer part is 2` / `The fractional part is 0.718`
+</CodeJudge>
+
+<CodeJudge v-bind="cp.p6_4">
+实现函数 `void sort(int a[], int n)`，用**选择法**将数组 `a` 中 `n` 个整数按升序排列，结果仍存于 `a` 中。  
+**样例**：输入 `4` 与 `5 1 7 6` → 输出 `After sorted the array is: 1 5 6 7`
+</CodeJudge>
+
+<CodeJudge v-bind="cp.p6_5_shift">
+实现函数 `void ArrayShift(int a[], int n, int m)`，将存有 `n`（`> 0`）个整数的数组 `a` 循环右移 `m`（`>= 0`）个位置，结果仍存于 `a[]` 中（注意处理 `m >= n`）。  
+**样例**：输入 `6 2` 与 `1 2 3 4 5 6` → 输出 `5 6 1 2 3 4`
+</CodeJudge>
+
+<CodeJudge v-bind="cp.p6_8">
+实现函数 `void strmcpy(char *t, int m, char *s)`，将输入字符串 `t` 中从第 `m` 个字符（从 1 开始计数）起的全部字符复制到 `s` 中；若 `m` 超过字符串长度，则结果字符串应为空串。  
+**样例**：输入 `7` 与 `happy new year` → 输出 `new year`
+</CodeJudge>
+
+<CodeJudge v-bind="cp.p6_10">
+实现函数 `void delchar(char *str, char c)`，将字符串 `str` 中出现的所有字符 `c` 原地删除。  
+**样例**：输入 `a` 与 `happy new year` → 输出 `hppy new yer`
+</CodeJudge>
+
+<CodeJudge v-bind="cp.p6_11">
+实现函数 `char *str_cat(char *s, char *t)`，将字符串 `t` 复制到字符串 `s` 的末端，并**返回字符串 `s` 的首地址**。  
+**样例**：输入 `abc` 与 `def` → 输出两行 `abcdef`
+</CodeJudge>
+
+<CodeJudge v-bind="cp.p6_12">
+实现函数 `void f(char *p)`，对 `p` 指向的字符串原地逆序。**限制：不能定义任何数组（禁止使用 `[]`），不能调用任何字符串处理库函数！**  
+**样例**：输入 `Hello World!` → 输出 `!dlroW olleH`
+</CodeJudge>
+
+<CodeJudge v-bind="cp.p6_5_pal">
+实现函数 `bool palindrome(char *s)`，判断字符串 `s` 是否为回文，若是返回 `true`，否则返回 `false`（裁判已定义 `typedef enum { false, true } bool;`）。  
+**样例**：`thisistrueurtsisiht` → `Yes`；`thisisnottrue` → `No`
+</CodeJudge>
+
+### 编程大题（4 题）
+
+<CodeJudge v-bind="cp.p7_1">
+第 1 行输入正整数 `N`，第 2 行输入 `N` 个学生成绩（空格分隔），统计并输出平均成绩、最高成绩和最低成绩（均保留 2 位小数），**建议使用 `malloc` / `calloc` 动态内存分配实现**。  
+**样例输入**：`3` / `85 90 95` → **输出**：`average = 90.00`、`max = 95.00`、`min = 85.00`（分三行）
+</CodeJudge>
+
+<CodeJudge v-bind="cp.p7_3">
+读入 5 个由空格分隔的非空字符串（每个长度 `< 80`），按字典序从小到大排序输出：第一行输出 `After sorted:`，之后每行一个字符串。  
+**样例输入**：`red yellow blue black white` → **输出**：`After sorted:` 后依次为 `black` / `blue` / `red` / `white` / `yellow`
+</CodeJudge>
+
+<CodeJudge v-bind="cp.p7_4">
+输入一个 32 位二进制字符串，按每 8 位一组转换为点分十进制 IP 地址输出（4 段十进制数之间用 `.` 隔开）。  
+**样例输入**：`11001100100101000001010101110010` → **输出**：`204.148.21.114`
+</CodeJudge>
+
+<CodeJudge v-bind="cp.p7_5">
+第 1 行输入正整数 `N`，随后 `N` 行每行一个长度 `< 80` 的非空字符串，输出其中最长的字符串（长度相同时输出**先输入的**），格式为 `The longest is: 最长的字符串`。  
+**样例输入**：`5` / `li` `wang` `zhang` `jin` `xiang` → **输出**：`The longest is: zhang`
+</CodeJudge>

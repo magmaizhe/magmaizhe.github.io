@@ -5,6 +5,7 @@ import FileCard from './components/FileCard.vue'
 import PdfViewer from './components/PdfViewer.vue'
 import NavCards from './components/NavCards.vue'
 import QuizCard from './components/QuizCard.vue'
+import CodeJudge from './components/CodeJudge.vue'
 import './custom.css'
 
 export default {
@@ -15,5 +16,6 @@ export default {
     app.component('PdfViewer', PdfViewer)
     app.component('NavCards', NavCards)
     app.component('QuizCard', QuizCard)
+    app.component('CodeJudge', CodeJudge)
   }
 } satisfies Theme
