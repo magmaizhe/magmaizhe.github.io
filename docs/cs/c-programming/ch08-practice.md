@@ -179,7 +179,9 @@ const q = {
   answer="F"
   explanation="不能把普通整数（如 1000）直接赋给指针变量当作地址，指针变量只能赋以有效变量的地址、同类型指针或空指针 NULL（0）。"
 >
+
 `int *p = 1000;` 后，指针变量 `p` 指向地址为 `1000` 的变量。
+
 </QuizCard>
 
 <QuizCard
@@ -190,7 +192,9 @@ const q = {
   answer="F"
   explanation="星号 * 只修饰紧跟其后的标识符 p，因此这里只定义了 1 个指针变量 p，而 q 和 r 都是普通的 int 变量。定义 3 个指针应写 int *p, *q, *r;。"
 >
+
 `int *p, q, r;` 定义了 3 个指针变量。
+
 </QuizCard>
 
 <QuizCard
@@ -201,7 +205,9 @@ const q = {
   answer="F"
   explanation="不同类型的指针变量（如 int * 与 double *）步长和解释方式不同，不能直接相互赋值，需要通过强制类型转换。"
 >
+
 不同类型的指针变量是可以直接相互赋值的。
+
 </QuizCard>
 
 <QuizCard
@@ -212,7 +218,9 @@ const q = {
   answer="F"
   explanation="p 未初始化，里面存放的是随机垃圾地址（野指针），直接执行 *p = 50 会向未知内存写入数据，导致运行时崩溃（段错误）。"
 >
+
 `int *p; *p = 50;` 执行时，不会有任何错误。
+
 </QuizCard>
 
 <QuizCard
@@ -222,7 +230,9 @@ const q = {
   answer="T"
   explanation="传递变量地址（指针）并在被调函数内通过解引用 *p 修改该内存单元，即可改变主调函数中对应实参的值。"
 >
+
 要通过函数调用来改变主调函数中某个变量的值，可以把指针作为函数的参数。
+
 </QuizCard>
 
 <QuizCard
@@ -233,7 +243,9 @@ const q = {
   answer="F"
   explanation="说法过于绝对：如果在函数内部只修改形参指针本身的指向（如 swap3），或者只读不写 *p，函数并不会“带回”多个值。"
 >
+
 只要将多个指针作为函数的参数，函数就一定会返回多个值。
+
 </QuizCard>
 
 <QuizCard
@@ -243,7 +255,9 @@ const q = {
   answer="T"
   explanation="数组在内存中连续存放，其首元素地址即为数组的基地址；数组名在表达式中代表指向首元素的地址常量。"
 >
+
 数组的基地址是在内存中存储数组的起始位置，数组名本身就是一个地址即指针值。
+
 </QuizCard>
 
 <QuizCard
@@ -254,7 +268,9 @@ const q = {
   answer="F"
   explanation="p 是指针变量，p = a + 1; 合法；但数组名 a 是地址常量，不能出现在赋值号左边，a = a + 1; 会直接编译报错！"
 >
+
 对于定义 `int a[10], *p = a;`，语句 `p = a + 1;` 和 `a = a + 1;` 都是合法的。
+
 </QuizCard>
 
 <QuizCard
@@ -264,7 +280,9 @@ const q = {
   answer="F"
   explanation="只有指向同一类型（且在语义上通常指向同一数组）的两个指针才能用关系运算符比较前后位置，任意不同类型指针不能直接比较。"
 >
+
 两个任意类型的指针可以使用关系运算符比较大小。
+
 </QuizCard>
 
 <QuizCard
@@ -274,7 +292,9 @@ const q = {
   answer="T"
   explanation="双引号字符串常量存放在静态只读常量区，在表达式中代表指向该字符串首字符的地址（指针常量），因此 'ABCD' + 1 这样的写法才合法。"
 >
+
 字符串常量实质上是一个指向该字符串首字符的指针常量。
+
 </QuizCard>
 
 <QuizCard
@@ -284,7 +304,9 @@ const q = {
   answer="T"
   explanation="%s 需要的是一个以 '\0' 结尾的字符序列首地址，字符数组名、指向合法字符串的字符指针和字符串常量本质都提供 char * 首地址。"
 >
+
 调用 `printf` 函数 `%s` 输出字符串时，字符数组名、字符指针和字符串常量都可以作为输出参数。
+
 </QuizCard>
 
 <QuizCard
@@ -295,7 +317,9 @@ const q = {
   answer="F"
   explanation="strcmp 从头开始按字符的 ASCII 码逐个比较，遇到第一个不同字符即分出大小，与长度无关！例如 'b' > 'aaaa'。"
 >
+
 调用 `strcmp` 函数比较字符串大小时，通常较长的字符串会较大。
+
 </QuizCard>
 
 ---
@@ -311,7 +335,9 @@ const q = {
   answer="A"
   explanation="同类型指针可以赋值(=)、判等/比较(==)、相减(- 得到元素个数)，但两个地址相加(+)没有任何内存意义，C 语言禁止指针相加！"
 >
+
 以下选项中，对基本类型相同的指针变量**不能**进行运算的运算符是（ ）。
+
 </QuizCard>
 
 <QuizCard
@@ -322,6 +348,7 @@ const q = {
   answer="C"
   explanation="fun(&x, &y) 先打印 *x 和 *y 即 12，然后把主函数的 x 改为 3、y 改为 4；回到 main 后打印 x, y 即 34，合起来输出 1234。"
 >
+
 下面程序的输出结果是（ ）。
 
 ```c
@@ -340,6 +367,7 @@ int main(void)
     return 0;
 }
 ```
+
 </QuizCard>
 
 <QuizCard
@@ -352,6 +380,7 @@ int main(void)
   hint="特别注意实参顺序是 fun(&y, x)，且第二个参数不是指针！"
   explanation="调用 fun(&y, x)：形参 x 指向主函数的 y(2)，形参 y 收到主函数 x(1) 的副本。函数内先打印 *x, y 即 21；*x = 3 把主函数的 y 改成 3，而 y = 4 只改了局部副本不影响主函数的 x(1)。回到 main 打印 x, y 即 13，最终输出 2113。"
 >
+
 下面程序的输出结果是（ ）。
 
 ```c
@@ -370,6 +399,7 @@ int main(void)
     return 0;
 }
 ```
+
 </QuizCard>
 
 <QuizCard
@@ -381,7 +411,9 @@ int main(void)
   answer="C"
   explanation="第1趟(6沉底): 4 5 3 2 1 6；第2趟(5沉底): 4 3 2 1 5 6；第3趟(4沉底): 3 2 1 4 5 6。"
 >
+
 用冒泡排序对 `4, 5, 6, 3, 2, 1` 进行从小到大排序，**第三趟**排序后的状态为（ ）。
+
 </QuizCard>
 
 <QuizCard
@@ -392,6 +424,7 @@ int main(void)
   answer="C"
   explanation="p 指向 a[3]，p[2] 等价于 *(p + 2) 即 a[3 + 2] = a[5] = 5。"
 >
+
 下列程序的输出结果是（ ）。
 
 ```c
@@ -403,6 +436,7 @@ int main(void)
     return 0;
 }
 ```
+
 </QuizCard>
 
 <QuizCard
@@ -415,6 +449,7 @@ int main(void)
   hint="把两个字符串按 0~6 对齐写出来：p r o g r a m vs l a n g u a g"
   explanation="下标 0~6 逐位对比：0(p/l), 1(r/a), 2(o/n), 3(g==g 输出 g), 4(r/u), 5(a==a 输出 a), 6(m/g)。因此输出 ga。"
 >
+
 以下程序的输出结果是（ ）。
 
 ```c
@@ -431,6 +466,7 @@ int main(void)
     return 0;
 }
 ```
+
 </QuizCard>
 
 <QuizCard
@@ -441,6 +477,7 @@ int main(void)
   answer="C"
   explanation="while 条件只要遇到非数字字符就立即终止循环！读完 '6'（n=6）和 '1'（n=61）后遇到 '*'，循环立刻结束返回 61。"
 >
+
 以下程序的输出结果是（ ）。
 
 ```c
@@ -460,6 +497,7 @@ int main(void)
     return 0;
 }
 ```
+
 </QuizCard>
 
 <QuizCard
@@ -471,6 +509,7 @@ int main(void)
   answer="A"
   explanation="f(px) 把 x 改为 5；(*px)++ 是先取 *px 的值 5 输出 5#，再把 x 自增为 6；最后打印 x 输出 6，合起来是 5#6。"
 >
+
 下面程序的输出结果是（ ）。
 
 ```c
@@ -484,6 +523,7 @@ int main(void)
     return 0;
 }
 ```
+
 </QuizCard>
 
 <QuizCard
@@ -494,6 +534,7 @@ int main(void)
   answer="B"
   explanation="注意是 y - x（第二个参数减第一个参数）！a = 5 - 10 = -5；b = a - 7 = -12；c = b - a = -12 - (-5) = -7。"
 >
+
 以下程序的运行结果是（ ）。
 
 ```c
@@ -512,6 +553,7 @@ int main(void)
     return 0;
 }
 ```
+
 </QuizCard>
 
 <QuizCard
@@ -522,7 +564,9 @@ int main(void)
   answer="C"
   explanation="p + i 表示的是第 i 个元素的地址而不是元素本身的值！其余三项都正确引用了元素 a[i]（B 项中 p - a = 0，故 a[0 + i] 即 a[i]）。"
 >
+
 若有定义 `int a[] = {0,1,2,3,4,5,6,7,8,9}, *p = a, i;`（`0 <= i <= 9`），下列对数组元素的**错误**引用是（ ）。
+
 </QuizCard>
 
 <QuizCard
@@ -534,7 +578,9 @@ int main(void)
   answer="B"
   explanation="* 与 ++ 同优先级且右结合，*++p 等价于 *(++p)：先把 p 从 a+3 移到 a+4，再解引用取 a[4] = 4。"
 >
+
 若有定义 `int a[10] = {0,1,2,3,4,5,6,7,8,9}, *p = a + 3;`，则 `printf("%d", *++p);` 输出（ ）。
+
 </QuizCard>
 
 <QuizCard
@@ -545,7 +591,9 @@ int main(void)
   answer="D"
   explanation="s 是数组名（地址常量，占 6 字节含 '\0'），p 是指针变量（存地址），字符串有效长度为 5，因此 A、B、C 均错，只有 *p == s[0] == 'c' 正确。"
 >
+
 若有定义 `char s[] = "china"; char *p; p = s;`，则以下叙述正确的是（ ）。
+
 </QuizCard>
 
 <QuizCard
@@ -558,6 +606,7 @@ int main(void)
   hint="仔细跟踪：每次执行 while(*p++ != 'u') 判断完后，进入循环体之前 p 已经指向哪一个字符了？"
   explanation="第1轮比较 'l' != 'u' 后 p 已移到 'a'，打印 A；第2轮比 'a' 移到 'n' 打印 N；第3轮比 'n' 移到 'g' 打印 G；第4轮比 'g' 移到 'u' 打印 U；第5轮比 'u' == 'u' 退出！所以输出 ANGU（漏了 L、多了 U）。"
 >
+
 下面程序段的运行结果是（ ）。
 
 ```c
@@ -566,6 +615,7 @@ while (*p++ != 'u') {
     printf("%c", *p - 'a' + 'A');
 }
 ```
+
 </QuizCard>
 
 <QuizCard
@@ -577,6 +627,7 @@ while (*p++ != 'u') {
   answer="C"
   explanation="先判断 *p != 'u'，进入循环体打印当前字符大写（-32）后才执行 p++，依次打印 L、A、N、G，遇到 'u' 时立刻停止，输出 LANG。"
 >
+
 下面程序段的运行结果是（ ）。
 
 ```c
@@ -587,6 +638,7 @@ while (*p != 'u') {
     p++;
 }
 ```
+
 </QuizCard>
 
 ---
@@ -600,6 +652,7 @@ while (*p != 'u') {
   :blanks="q.f4_1"
   explanation="q = p 使 q 和 p 都指向变量 m；*q = 2 把 m 改成 2，因此 *p 的值也是 2。"
 >
+
 执行以下程序段后，`*p` 的值为？
 
 ```c
@@ -607,6 +660,7 @@ int m = 1, *p = &m, *q;
 q = p;
 *q = 2;
 ```
+
 </QuizCard>
 
 <QuizCard
@@ -618,6 +672,7 @@ q = p;
   hint="第二个循环结束后，pa 和 pb 停留在下标 3 的位置（数组末元素后面一位）！"
   explanation="第一轮后 a={0,1,2}、b={0,2,4}；第二轮加上 i(0,1,2) 后 a={0,2,4}、b={0,3,6}，循环退出时 pa 指向 a[3]、pb 指向 b[3]。*--pa 先退到 a[2]=4，*--pb 退到 b[2]=6，输出 4 6。"
 >
+
 下面程序段的输出结果是？
 
 ```c
@@ -628,6 +683,7 @@ pa = &a[0]; pb = &b[0];
 for (i = 0; i < 3; i++, pa++, pb++) { *pa = *pa + i; *pb = *pb + i; }
 printf("%d %d", *--pa, *--pb);
 ```
+
 </QuizCard>
 
 <QuizCard
@@ -637,6 +693,7 @@ printf("%d %d", *--pa, *--pb);
   :blanks="q.f4_3"
   explanation="下标 i=0,2,4,6,8（对应字符 '1','3','5','7','9'）满足 i % 2 == 0 被改成 '*'，其余保持不变，输出 *2*4*6*8*。"
 >
+
 下面程序段的运行结果是？
 
 ```c
@@ -652,6 +709,7 @@ while (*p != '\0') {
 }
 puts(a);
 ```
+
 </QuizCard>
 
 <QuizCard
@@ -663,12 +721,14 @@ puts(a);
   hint="把每个字符（包括 \0！）按 0, 1, 2, ... 标出下标，看 p + 5 指向谁。"
   explanation="0:'a', 1:'b', 2:'c', 3:'\0', 4:'d', 5:'e', 6:'f', 7:'\0'。p+5 指向 'e'，%s 输出到下标 7 的 '\0' 停止，结果为 ef。"
 >
+
 下面程序段的输出结果是？
 
 ```c
 char str[] = "abc\0def\0ghi", *p = str;
 printf("%s", p + 5);
 ```
+
 </QuizCard>
 
 <QuizCard
@@ -680,12 +740,14 @@ printf("%s", p + 5);
   hint="sp + 1 指向 'bcd'，'ABCD' + 1 指向 'BCD'，且 strcat 返回的是它的第一个参数地址！"
   explanation="strcat(sp + 1, 'ABCD' + 1) 把 'BCD' 拼到 'bcd' 末尾，使原数组 s 变成 'abcdBCD'，并返回第一个参数 sp + 1（指向 'b'），因此 puts 输出 bcdBCD。"
 >
+
 下面程序段的输出结果是？
 
 ```c
 char s[20] = "abcd", *sp = s;
 puts(strcat(sp + 1, "ABCD" + 1));
 ```
+
 </QuizCard>
 
 <QuizCard
@@ -696,6 +758,7 @@ puts(strcat(sp + 1, "ABCD" + 1));
   :blanks="q.f4_6"
   explanation="k 初始为 5；i = ++(*p) 先让 k 变 6 再赋给 i(6)；j = (*p)++ 先把 6 赋给 j(6) 再让 k 变 7。最终输出 6 6 7。"
 >
+
 下面程序段的输出结果是？
 
 ```c
@@ -704,6 +767,7 @@ i = ++(*p);
 j = (*p)++;
 printf("%d %d %d", i, j, k);
 ```
+
 </QuizCard>
 
 ---
@@ -719,6 +783,7 @@ printf("%d %d %d", i, j, k);
   hint="主函数数组有 10 个元素，需把 maxsub 和 minsub 的地址传进去；函数里更新的是 *maxsub 和 *minsub。"
   explanation="空 1 传入数组首地址、长度 10 及两个结果变量的地址：a, 10, &maxsub, &minsub；空 2 和空 3 通过解引用更新下标：*maxsub = i 和 *minsub = i。"
 >
+
 查找一维数组 `a` 的最大元素和最小元素的下标，分别存放在 `main()` 的 `maxsub` 和 `minsub` 中。
 
 ```c
@@ -747,6 +812,7 @@ void find(int *a, int n, int *maxsub, int *minsub)
     }
 }
 ```
+
 </QuizCard>
 
 <QuizCard
@@ -758,6 +824,7 @@ void find(int *a, int n, int *maxsub, int *minsub)
   hint="当 i 在数组有效下标内（i < *n）时，从最后一个元素 *n-1 开始倒序往后挪一位到 i 为止。"
   explanation="空 1 判断 i < *n（否则走 else 插到末尾 *n）；空 2 倒序挪到 j >= i；空 3 把 a[j] 挪到 a[j+1]；空 4 把待插元素 x 放入 a[i]。"
 >
+
 函数 `insert()` 在一维数组 `a` 中将 `x` 插入到下标 `i`（`i >= 0`）之前；若 `i >=` 元素个数，则插到末尾。元素个数由指针 `n` 指向，插入后加 1。
 
 ```c
@@ -775,6 +842,7 @@ void insert(int a[], int *n, int x, int i)
     (*n)++;
 }
 ```
+
 </QuizCard>
 
 <QuizCard
@@ -786,6 +854,7 @@ void insert(int a[], int *n, int x, int i)
   hint="p 从开头 s 往右跳过空格，q 从末尾 s + n - 1 往左跳过空格，最后只要 p < q 且 *p == *q 就向中间靠拢。"
   explanation="空 1 令 p = s；空 2 跳过前导空格 p++；空 3 令 q = s + n - 1 指向末字符；空 4 跳过尾随空格 q--；空 5 循环条件 p < q；空 6 右指针左移 q--。"
 >
+
 先消除输入字符串 `s` 的前后空格，再用双指针判断其是否为回文。
 
 ```c
@@ -816,6 +885,7 @@ int main(void)
     return 0;
 }
 ```
+
 </QuizCard>
 
 <QuizCard
@@ -827,6 +897,7 @@ int main(void)
   hint="找到更大字符时用 q 记录其地址；移动时从 q 往前倒着挪到 str，把每个前面的字符后移一位。"
   explanation="空 1 记录最大字符地址 q = p；空 2 只要还没退到串首 p > str 就继续把 *(p-1) 复制到 *p；空 3 指针前移 p--。（注：严格来说应在循环前先 q = str 初始化以防首字符就是最大值。）"
 >
+
 在字符串 `str` 中找出最大的字符，将该字符前的所有字符往后移动一位，再把最大字符放到首位（如 `"knowledge"` → `"wknoledge"`）。
 
 ```c
@@ -857,6 +928,7 @@ int main(void)
     return 0;
 }
 ```
+
 </QuizCard>
 
 <QuizCard
@@ -867,6 +939,7 @@ int main(void)
   hint="每存满 3 个字符（cnt % 3 == 0）就在 s2[k] 放 '*' 并把 k 加 1；全部结束后别忘给 s2 补字符串结束符！"
   explanation="空 1 判断 cnt % 3 == 0；空 2 放入 '*' 后下标后移 k++；空 3 循环结束后必须手动补结束符 s2[k] = '\0'。"
 >
+
 将 `s1` 的所有字符传送到 `s2` 中，每传送 3 个字符就多存放一个 `*`（如 `"abcdefg"` → `"abc*def*g"`）。
 
 ```c
@@ -893,6 +966,7 @@ int main(void)
     return 0;
 }
 ```
+
 </QuizCard>
 
 ---
@@ -908,6 +982,7 @@ int main(void)
   hint="空 3 最精彩：怎样把从下标 m 开始的 n 个元素交给只接收 (int *array, int n) 的 sort 函数？"
   explanation="空 1 内层冒泡上界 j < n - i；空 2 交换相邻元素 array[j] = array[j+1]；空 3 传入偏移后的指针 sort(a + m, n)（或 sort(&a[m], n)），完美体现指针与数组的关系！"
 >
+
 从数组 `a` 下标为 `m` 的元素起，对连续 `n` 个元素进行递增冒泡排序（例如 `a = {6,5,7,1,3,5,3,2,9,8}`，输入 `2 6` → 输出 `6 5 1 2 3 3 5 7 9 8`）。
 
 ```c
@@ -936,6 +1011,7 @@ int main(void)
     return 0;
 }
 ```
+
 </QuizCard>
 
 <QuizCard
@@ -947,6 +1023,7 @@ int main(void)
   hint="特别注意空 3！为了把原字符串末尾的 '\0' 也一并往后挪动，j 应该从 alen 开始而不是 alen - 1！"
   explanation="空 1 形参 char a[]（或 char *a）；空 2 求子串长度 slen = strlen(s)；空 3 j = alen（必须带上末尾 '\0' 一起右移，因为 main 先把 a 全填成了 'A'！）；空 4 填入子串 a[i+j] = s[j]；空 5 传入实参 s。"
 >
+
 输入 `a`、`i`、`s`，`insert()` 将 `s` 插入到 `a[i]` 处（例如输入 `ABCDEFG 3 xyz` → 输出 `ABCxyzDEFG`）。
 
 ```c
@@ -977,6 +1054,7 @@ int main(void)
     return 0;
 }
 ```
+
 </QuizCard>
 
 <QuizCard
@@ -988,6 +1066,7 @@ int main(void)
   hint="s1[] 用来按首次出现顺序去重保存字符，a[] 对应保存每个字符出现的次数；空 1 注意用括号包住赋值！"
   explanation="空 1 逐字符读到 '#' 结束：(s[i] = getchar()) != '#'；空 2 补结束符 '\0'；空 3 在已记录字符表 s1 中查找 s1[k] == s[i]；空 4 找到后对应计数 a[k]++；空 5 找最大频次 a[k] > max。"
 >
+
 输入以 `#` 结束的字符串，按输入出现顺序输出出现次数最多的所有字符，空格后输出最大次数（例如 `AAAaaBbb0123cc6669a#` → `Aa6 3`）。
 
 ```c
@@ -1025,6 +1104,7 @@ int main(void)
     return 0;
 }
 ```
+
 </QuizCard>
 
 <QuizCard
@@ -1036,6 +1116,7 @@ int main(void)
   hint="题目禁用逗号表达式！利用 C 语言赋值表达式的返回值特性（从右向左），可以用一句 t = sum = 0 初始化，并用 sum += t = t * 10 + i 同时更新当前项和总和。"
   explanation="空 1 连等初始化 t = sum = 0；空 2 循环条件 i <= n；空 3 先更新当前项 t = t * 10 + i 再累加到 sum：sum += t = t * 10 + i。"
 >
+
 输入 `n`（`1 <= n <= 9`），输出 `1 + 12 + 123 + ... + 1...n`（如输入 `3` → `136`，输入 `6` → `137171`）。注意空 1 和空 3 **禁止使用逗号表达式**。
 
 ```c
@@ -1055,6 +1136,7 @@ int main(void)
     return 0;
 }
 ```
+
 </QuizCard>
 
 ---
@@ -1069,63 +1151,99 @@ int main(void)
 ### 函数题（8 题）
 
 <CodeJudge v-bind="cp.p6_6">
-实现函数 `void splitfloat(float x, int *intpart, float *fracpart)`，将实数 `x`（`0 <= x < 10000`）拆分为整数部分 `*intpart` 与小数部分 `*fracpart`。  
+
+实现函数 `void splitfloat(float x, int *intpart, float *fracpart)`，将实数 `x`（`0 <= x < 10000`）拆分为整数部分 `*intpart` 与小数部分 `*fracpart`。
+
 **样例**：输入 `2.718` → 输出 `The integer part is 2` / `The fractional part is 0.718`
+
 </CodeJudge>
 
 <CodeJudge v-bind="cp.p6_4">
-实现函数 `void sort(int a[], int n)`，用**选择法**将数组 `a` 中 `n` 个整数按升序排列，结果仍存于 `a` 中。  
+
+实现函数 `void sort(int a[], int n)`，用**选择法**将数组 `a` 中 `n` 个整数按升序排列，结果仍存于 `a` 中。
+
 **样例**：输入 `4` 与 `5 1 7 6` → 输出 `After sorted the array is: 1 5 6 7`
+
 </CodeJudge>
 
 <CodeJudge v-bind="cp.p6_5_shift">
-实现函数 `void ArrayShift(int a[], int n, int m)`，将存有 `n`（`> 0`）个整数的数组 `a` 循环右移 `m`（`>= 0`）个位置，结果仍存于 `a[]` 中（注意处理 `m >= n`）。  
+
+实现函数 `void ArrayShift(int a[], int n, int m)`，将存有 `n`（`> 0`）个整数的数组 `a` 循环右移 `m`（`>= 0`）个位置，结果仍存于 `a[]` 中（注意处理 `m >= n`）。
+
 **样例**：输入 `6 2` 与 `1 2 3 4 5 6` → 输出 `5 6 1 2 3 4`
+
 </CodeJudge>
 
 <CodeJudge v-bind="cp.p6_8">
-实现函数 `void strmcpy(char *t, int m, char *s)`，将输入字符串 `t` 中从第 `m` 个字符（从 1 开始计数）起的全部字符复制到 `s` 中；若 `m` 超过字符串长度，则结果字符串应为空串。  
+
+实现函数 `void strmcpy(char *t, int m, char *s)`，将输入字符串 `t` 中从第 `m` 个字符（从 1 开始计数）起的全部字符复制到 `s` 中；若 `m` 超过字符串长度，则结果字符串应为空串。
+
 **样例**：输入 `7` 与 `happy new year` → 输出 `new year`
+
 </CodeJudge>
 
 <CodeJudge v-bind="cp.p6_10">
-实现函数 `void delchar(char *str, char c)`，将字符串 `str` 中出现的所有字符 `c` 原地删除。  
+
+实现函数 `void delchar(char *str, char c)`，将字符串 `str` 中出现的所有字符 `c` 原地删除。
+
 **样例**：输入 `a` 与 `happy new year` → 输出 `hppy new yer`
+
 </CodeJudge>
 
 <CodeJudge v-bind="cp.p6_11">
-实现函数 `char *str_cat(char *s, char *t)`，将字符串 `t` 复制到字符串 `s` 的末端，并**返回字符串 `s` 的首地址**。  
+
+实现函数 `char *str_cat(char *s, char *t)`，将字符串 `t` 复制到字符串 `s` 的末端，并**返回字符串 `s` 的首地址**。
+
 **样例**：输入 `abc` 与 `def` → 输出两行 `abcdef`
+
 </CodeJudge>
 
 <CodeJudge v-bind="cp.p6_12">
-实现函数 `void f(char *p)`，对 `p` 指向的字符串原地逆序。**限制：不能定义任何数组（禁止使用 `[]`），不能调用任何字符串处理库函数！**  
+
+实现函数 `void f(char *p)`，对 `p` 指向的字符串原地逆序。**限制：不能定义任何数组（禁止使用 `[]`），不能调用任何字符串处理库函数！**
+
 **样例**：输入 `Hello World!` → 输出 `!dlroW olleH`
+
 </CodeJudge>
 
 <CodeJudge v-bind="cp.p6_5_pal">
-实现函数 `bool palindrome(char *s)`，判断字符串 `s` 是否为回文，若是返回 `true`，否则返回 `false`（裁判已定义 `typedef enum { false, true } bool;`）。  
+
+实现函数 `bool palindrome(char *s)`，判断字符串 `s` 是否为回文，若是返回 `true`，否则返回 `false`（裁判已定义 `typedef enum { false, true } bool;`）。
+
 **样例**：`thisistrueurtsisiht` → `Yes`；`thisisnottrue` → `No`
+
 </CodeJudge>
 
 ### 编程大题（4 题）
 
 <CodeJudge v-bind="cp.p7_1">
-第 1 行输入正整数 `N`，第 2 行输入 `N` 个学生成绩（空格分隔），统计并输出平均成绩、最高成绩和最低成绩（均保留 2 位小数），**建议使用 `malloc` / `calloc` 动态内存分配实现**。  
+
+第 1 行输入正整数 `N`，第 2 行输入 `N` 个学生成绩（空格分隔），统计并输出平均成绩、最高成绩和最低成绩（均保留 2 位小数），**建议使用 `malloc` / `calloc` 动态内存分配实现**。
+
 **样例输入**：`3` / `85 90 95` → **输出**：`average = 90.00`、`max = 95.00`、`min = 85.00`（分三行）
+
 </CodeJudge>
 
 <CodeJudge v-bind="cp.p7_3">
-读入 5 个由空格分隔的非空字符串（每个长度 `< 80`），按字典序从小到大排序输出：第一行输出 `After sorted:`，之后每行一个字符串。  
+
+读入 5 个由空格分隔的非空字符串（每个长度 `< 80`），按字典序从小到大排序输出：第一行输出 `After sorted:`，之后每行一个字符串。
+
 **样例输入**：`red yellow blue black white` → **输出**：`After sorted:` 后依次为 `black` / `blue` / `red` / `white` / `yellow`
+
 </CodeJudge>
 
 <CodeJudge v-bind="cp.p7_4">
-输入一个 32 位二进制字符串，按每 8 位一组转换为点分十进制 IP 地址输出（4 段十进制数之间用 `.` 隔开）。  
+
+输入一个 32 位二进制字符串，按每 8 位一组转换为点分十进制 IP 地址输出（4 段十进制数之间用 `.` 隔开）。
+
 **样例输入**：`11001100100101000001010101110010` → **输出**：`204.148.21.114`
+
 </CodeJudge>
 
 <CodeJudge v-bind="cp.p7_5">
-第 1 行输入正整数 `N`，随后 `N` 行每行一个长度 `< 80` 的非空字符串，输出其中最长的字符串（长度相同时输出**先输入的**），格式为 `The longest is: 最长的字符串`。  
+
+第 1 行输入正整数 `N`，随后 `N` 行每行一个长度 `< 80` 的非空字符串，输出其中最长的字符串（长度相同时输出**先输入的**），格式为 `The longest is: 最长的字符串`。
+
 **样例输入**：`5` / `li` `wang` `zhang` `jin` `xiang` → **输出**：`The longest is: zhang`
+
 </CodeJudge>

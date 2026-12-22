@@ -296,8 +296,9 @@ function optionClass(key: string) {
   background: var(--vp-c-brand-soft);
 }
 
-.quiz-stem :deep(p:first-child) {
-  margin-top: 0;
+.quiz-stem :deep(p) {
+  margin: 0 0 8px;
+  line-height: 1.75;
 }
 
 .quiz-stem :deep(p:last-child) {

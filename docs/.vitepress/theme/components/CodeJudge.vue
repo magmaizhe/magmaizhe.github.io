@@ -392,12 +392,13 @@ const verdictMeta = computed(() => {
   background: var(--vp-c-brand-soft);
 }
 
-.cj-desc :deep(p:first-child) {
-  margin-top: 0;
+.cj-desc :deep(p) {
+  margin: 0 0 8px;
+  line-height: 1.75;
 }
 
 .cj-desc :deep(p:last-child) {
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .cj-driver-wrap {
