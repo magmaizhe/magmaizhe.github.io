@@ -197,11 +197,85 @@ order: 50
      - 上偏差 $ES = EI + IT7 = +0.009 + 0.025 = \mathbf{+0.034\text{ mm}}$
 
 2. **第 (1) 问 — 零件图标注**：
-   - 左图（轴）：**$\phi 32\,\text{h7}\left(\begin{smallmatrix} 0 \\ -0.025 \end{smallmatrix}\right)$**
-   - 右图（孔）：**$\phi 32\,\text{G7}\left(\begin{smallmatrix} +0.034 \\ +0.009 \end{smallmatrix}\right)$**
+   - 左图（轴）：**$\phi 32\,\text{h7}\left(\begin{smallmatrix} 0 \\ -0.025 \end{smallmatrix}\right)$**（从轴上/下外轮廓拉尺寸界线到空白处标注）
+   - 右图（孔）：**$\phi 32\,\text{G7}\left(\begin{smallmatrix} +0.034 \\ +0.009 \end{smallmatrix}\right)$**（从孔内壁上/下轮廓拉尺寸界线到空白处标注）
 
 3. **第 (2) 问 — 装配图标注**：
-   - **$\phi 32\,\dfrac{\text{G7}}{\text{h7}}$**（或写作 $\phi 32\,\text{G7/h7}$）
+   - **$\phi 32\,\dfrac{\text{G7}}{\text{h7}}$**（从孔与轴的结合圆柱面拉出尺寸界线，标注在图外空白处；也可写作 $\phi 32\,\text{G7/h7}$）
+
+#### 完整落笔示范图（直接对照 p.102 原题位置画！）
+
+<div style="overflow-x:auto;margin:0.8rem 0;">
+<svg viewBox="0 0 640 310" style="max-width:640px;width:100%;height:auto;display:block;margin:0 auto;color:var(--vp-c-text-1);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="习题集p.102第15题零件图与装配图落笔标注完整示范">
+  <defs>
+    <pattern id="p102-h1" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="var(--vp-c-text-2)" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="p102-h2" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(135)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="var(--vp-c-text-2)" stroke-width="0.8"/>
+    </pattern>
+    <marker id="p102-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 2 L 10 5 L 0 8 z" fill="#e03131"/>
+    </marker>
+  </defs>
+
+  <!-- (1) 零件图区域 -->
+  <text x="18" y="18" font-size="12" font-weight="600" fill="var(--vp-c-brand-1)">(1) 零件图落笔位置（左：轴，右：孔）</text>
+
+  <!-- 左：轴 -->
+  <line x1="25" y1="88" x2="180" y2="88" stroke="var(--vp-c-text-2)" stroke-width="0.8" stroke-dasharray="14 3 2 3"/>
+  <path d="M 55,58 L 155,58 L 162,65 L 162,111 L 155,118 L 55,118 Q 47,103 55,88 Q 63,73 55,58 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+  <path d="M 55,88 Q 47,103 55,118 Q 63,103 55,88 Z" fill="url(#p102-h1)" stroke="currentColor" stroke-width="1.1"/>
+  <line x1="155" y1="58" x2="155" y2="118" stroke="currentColor" stroke-width="1.6"/>
+  <!-- 轴的红色标注 -->
+  <line x1="155" y1="58" x2="200" y2="58" stroke="#e03131" stroke-width="1"/>
+  <line x1="155" y1="118" x2="200" y2="118" stroke="#e03131" stroke-width="1"/>
+  <line x1="190" y1="60" x2="190" y2="116" stroke="#e03131" stroke-width="1.2" marker-start="url(#p102-arr)" marker-end="url(#p102-arr)"/>
+  <polyline points="190,78 205,66 298,66" fill="none" stroke="#e03131" stroke-width="1"/>
+  <text x="208" y="62" font-size="12.5" font-weight="700" fill="#e03131">Φ32 h7(</text>
+  <text x="255" y="54" font-size="9" font-weight="600" fill="#e03131"> 0</text>
+  <text x="253" y="64" font-size="9" font-weight="600" fill="#e03131">-0.025</text>
+  <text x="285" y="62" font-size="12.5" font-weight="700" fill="#e03131">)</text>
+
+  <!-- 右：孔 -->
+  <line x1="340" y1="88" x2="490" y2="88" stroke="var(--vp-c-text-2)" stroke-width="0.8" stroke-dasharray="14 3 2 3"/>
+  <rect x="365" y="34" width="102" height="24" fill="url(#p102-h1)" stroke="currentColor" stroke-width="2"/>
+  <rect x="365" y="118" width="102" height="24" fill="url(#p102-h1)" stroke="currentColor" stroke-width="2"/>
+  <line x1="365" y1="58" x2="365" y2="118" stroke="currentColor" stroke-width="2"/>
+  <line x1="467" y1="58" x2="467" y2="118" stroke="currentColor" stroke-width="2"/>
+  <!-- 孔的红色标注 -->
+  <line x1="467" y1="58" x2="510" y2="58" stroke="#e03131" stroke-width="1"/>
+  <line x1="467" y1="118" x2="510" y2="118" stroke="#e03131" stroke-width="1"/>
+  <line x1="500" y1="60" x2="500" y2="116" stroke="#e03131" stroke-width="1.2" marker-start="url(#p102-arr)" marker-end="url(#p102-arr)"/>
+  <polyline points="500,78 515,66 618,66" fill="none" stroke="#e03131" stroke-width="1"/>
+  <text x="518" y="62" font-size="12.5" font-weight="700" fill="#e03131">Φ32 G7(</text>
+  <text x="568" y="54" font-size="9" font-weight="600" fill="#e03131">+0.034</text>
+  <text x="568" y="64" font-size="9" font-weight="600" fill="#e03131">+0.009</text>
+  <text x="603" y="62" font-size="12.5" font-weight="700" fill="#e03131">)</text>
+
+  <line x1="18" y1="158" x2="622" y2="158" stroke="var(--vp-c-divider)" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- (2) 装配图区域 -->
+  <text x="18" y="178" font-size="12" font-weight="600" fill="var(--vp-c-brand-1)">(2) 装配图落笔位置（从孔轴配合面引出）</text>
+  <line x1="160" y1="242" x2="385" y2="242" stroke="var(--vp-c-text-2)" stroke-width="0.8" stroke-dasharray="14 3 2 3"/>
+  <rect x="242" y="186" width="110" height="26" fill="url(#p102-h1)" stroke="currentColor" stroke-width="2"/>
+  <rect x="242" y="272" width="110" height="26" fill="url(#p102-h1)" stroke="currentColor" stroke-width="2"/>
+  <path d="M 198,212 L 352,212 L 359,219 L 359,265 L 352,272 L 198,272 Q 190,257 198,242 Q 206,227 198,212 Z" fill="var(--vp-c-bg)" stroke="currentColor" stroke-width="2"/>
+  <path d="M 198,242 Q 190,257 198,272 Q 206,257 198,242 Z" fill="url(#p102-h2)" stroke="currentColor" stroke-width="1.1"/>
+  <line x1="352" y1="212" x2="352" y2="272" stroke="currentColor" stroke-width="1.6"/>
+  <!-- 装配图配合红色标注 -->
+  <line x1="352" y1="212" x2="405" y2="212" stroke="#e03131" stroke-width="1"/>
+  <line x1="352" y1="272" x2="405" y2="272" stroke="#e03131" stroke-width="1"/>
+  <line x1="394" y1="214" x2="394" y2="270" stroke="#e03131" stroke-width="1.2" marker-start="url(#p102-arr)" marker-end="url(#p102-arr)"/>
+  <polyline points="394,234 412,220 480,220" fill="none" stroke="#e03131" stroke-width="1"/>
+  <text x="416" y="216" font-size="14" font-weight="700" fill="#e03131">Φ32</text>
+  <text x="456" y="207" font-size="11.5" font-weight="700" text-anchor="middle" fill="#e03131">G7</text>
+  <line x1="445" y1="211" x2="467" y2="211" stroke="#e03131" stroke-width="1.2"/>
+  <text x="456" y="220" font-size="11.5" font-weight="700" text-anchor="middle" fill="#e03131">h7</text>
+  <text x="495" y="246" font-size="10.5" fill="var(--vp-c-text-2)">← 也可以逆时针转90°</text>
+  <text x="505" y="261" font-size="10.5" fill="var(--vp-c-text-2)">直接竖写在尺寸线左侧</text>
+</svg>
+</div>
 
 4. **第 (3) 问 — 公差带图与配合类别**：
    - **配合类别**：**基轴制间隙配合**（孔公差带 `+0.009 ~ +0.034` 完全位于轴公差带 `-0.025 ~ 0` 之上；最小间隙 $X_{\min} = +0.009\text{ mm}$，最大间隙 $X_{\max} = +0.059\text{ mm}$）。
