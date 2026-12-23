@@ -95,7 +95,6 @@ $$l_{\text{计}} = t + 0.15d\text{（垫圈厚）} + 0.8d\text{（螺母厚）} 
       <line x1="0" y1="0" x2="0" y2="8" stroke="var(--vp-c-text-2)" stroke-width="0.8"/>
     </pattern>
   </defs>
-
   <!-- 1. 螺栓连接 (左 x=110) -->
   <g transform="translate(10,0)">
     <text x="100" y="20" font-size="13" font-weight="600" text-anchor="middle" fill="var(--vp-c-brand-1)">① 螺栓连接</text>
@@ -137,7 +136,6 @@ $$l_{\text{计}} = t + 0.15d\text{（垫圈厚）} + 0.8d\text{（螺母厚）} 
     <text x="100" y="232" font-size="11" text-anchor="middle" fill="var(--vp-c-text-2)">两板光孔1.1d · 缝隙微露</text>
     <text x="100" y="248" font-size="11" text-anchor="middle" fill="var(--vp-c-text-2)">螺栓/垫圈/螺母均不剖</text>
   </g>
-
   <!-- 2. 螺钉连接 (中 x=340) -->
   <g transform="translate(240,0)">
     <text x="100" y="20" font-size="13" font-weight="600" text-anchor="middle" fill="var(--vp-c-brand-1)">② 螺钉连接</text>
@@ -170,7 +168,6 @@ $$l_{\text{计}} = t + 0.15d\text{（垫圈厚）} + 0.8d\text{（螺母厚）} 
     <text x="100" y="232" font-size="11" text-anchor="middle" fill="var(--vp-c-text-2)">终止线高于结合面 · 孔底120°</text>
     <text x="100" y="248" font-size="11" text-anchor="middle" fill="var(--vp-c-brand-1)">俯视图开槽必画斜45°！</text>
   </g>
-
   <!-- 3. 双头螺柱连接 (右 x=570) -->
   <g transform="translate(470,0)">
     <text x="100" y="20" font-size="13" font-weight="600" text-anchor="middle" fill="var(--vp-c-brand-1)">③ 双头螺柱连接</text>

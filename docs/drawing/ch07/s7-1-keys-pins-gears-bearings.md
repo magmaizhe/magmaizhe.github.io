@@ -45,7 +45,6 @@ order: 30
       <line x1="0" y1="0" x2="0" y2="5" stroke="var(--vp-c-brand-1)" stroke-width="0.8"/>
     </pattern>
   </defs>
-
   <!-- 左图：平键横向剖视（轴+键+轮毂） -->
   <g transform="translate(20,0)">
     <!-- 轮毂外圆与内孔+键槽 -->
@@ -62,7 +61,6 @@ order: 30
     <polyline points="106,55 106,39 134,39 134,55" fill="none" stroke="currentColor" stroke-width="2.2"/>
     <line x1="120" y1="15" x2="120" y2="176" stroke="var(--vp-c-brand-1)" stroke-width="0.8" stroke-dasharray="12 3 2 3"/>
     <line x1="38" y1="95" x2="202" y2="95" stroke="var(--vp-c-brand-1)" stroke-width="0.8" stroke-dasharray="12 3 2 3"/>
-
     <!-- 标注箭头 -->
     <line x1="134" y1="41" x2="235" y2="30" stroke="var(--vp-c-brand-1)" stroke-width="1"/>
     <text x="240" y="34" font-size="12" font-weight="600" fill="var(--vp-c-brand-1)">顶面必须留间隙（画两条线！）</text>
@@ -153,7 +151,6 @@ order: 30
       <line x1="0" y1="0" x2="0" y2="8" stroke="var(--vp-c-text-2)" stroke-width="0.8"/>
     </pattern>
   </defs>
-
   <!-- 左侧：啮合全剖主视图 -->
   <!-- 主动轮(上轮): 轴线 y=65, d_a顶y=21, d_f顶y=33, d_f底y=97, 节线y=105, 主动轮齿顶底y=111 -->
   <!-- 从动轮(下轮): 轴线 y=155, 从动轮齿顶(虚线)y=99, 节线y=105, d_f顶y=115, d_f底y=195, d_a底y=207 -->
@@ -162,7 +159,6 @@ order: 30
   <rect x="85" y="77" width="60" height="20" fill="url(#gh1)" stroke="currentColor" stroke-width="2"/>
   <rect x="85" y="115" width="60" height="28" fill="url(#gh2)" stroke="currentColor" stroke-width="2"/>
   <rect x="85" y="167" width="60" height="28" fill="url(#gh2)" stroke="currentColor" stroke-width="2"/>
-
   <!-- 主动轮齿区外框（不画剖面线） -->
   <rect x="85" y="21" width="60" height="12" fill="none" stroke="currentColor" stroke-width="2"/>
   <rect x="85" y="97" width="60" height="14" fill="none" stroke="currentColor" stroke-width="2"/>
@@ -178,19 +174,16 @@ order: 30
   <!-- 啮合区侧边补齐至下轮齿根 -->
   <line x1="85" y1="111" x2="85" y2="115" stroke="currentColor" stroke-width="2"/>
   <line x1="145" y1="111" x2="145" y2="115" stroke="currentColor" stroke-width="2"/>
-
   <!-- 点画线：上轴线、上分度线、重合节线、下轴线、下分度线 -->
   <line x1="65" y1="27" x2="165" y2="27" stroke="var(--vp-c-brand-1)" stroke-width="0.9" stroke-dasharray="12 3 2 3"/>
   <line x1="65" y1="65" x2="165" y2="65" stroke="var(--vp-c-text-2)" stroke-width="0.9" stroke-dasharray="14 3 2 3"/>
   <line x1="65" y1="105" x2="175" y2="105" stroke="var(--vp-c-brand-1)" stroke-width="1.1" stroke-dasharray="12 3 2 3"/>
   <line x1="65" y1="155" x2="165" y2="155" stroke="var(--vp-c-text-2)" stroke-width="0.9" stroke-dasharray="14 3 2 3"/>
   <line x1="65" y1="201" x2="165" y2="201" stroke="var(--vp-c-brand-1)" stroke-width="0.9" stroke-dasharray="12 3 2 3"/>
-
   <!-- 剖视图文字标注 -->
   <text x="180" y="96" font-size="11" fill="var(--vp-c-brand-1)">从动轮被遮齿顶(虚线)</text>
   <text x="180" y="109" font-size="11" font-weight="600" fill="var(--vp-c-brand-1)">两轮节线重合(点画线)</text>
   <text x="180" y="122" font-size="11" fill="currentColor">主动轮齿顶(粗实线)</text>
-
   <!-- 右侧：端面圆视图（两节圆相切！） -->
   <!-- 上轮圆心 (455, 65), 分度圆 r=40 (相切于 y=105), 齿顶圆 r=46 -->
   <circle cx="455" cy="65" r="46" fill="none" stroke="currentColor" stroke-width="2.2"/>

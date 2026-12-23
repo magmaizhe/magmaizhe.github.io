@@ -106,7 +106,6 @@ order: 40
       <line x1="0" y1="0" x2="0" y2="8" stroke="var(--vp-c-text-2)" stroke-width="0.8"/>
     </pattern>
   </defs>
-
   <!-- 左图：正确标法 -->
   <g transform="translate(15,0)">
     <text x="140" y="20" font-size="13" font-weight="600" text-anchor="middle" fill="#0ca678">✅ 合理：仅 A–B 联系一次（1 个联系尺寸）</text>
@@ -137,7 +136,6 @@ order: 40
     <text x="140" y="200" font-size="11" text-anchor="middle" fill="var(--vp-c-text-2)">A加工一次保 A-B=8；B-C、C-D由模具保证</text>
     <text x="140" y="216" font-size="11" text-anchor="middle" fill="var(--vp-c-text-2)">加工顶面保 A-顶=48，互不破坏！</text>
   </g>
-
   <!-- 右图：错误标法 -->
   <g transform="translate(335,0)">
     <text x="140" y="20" font-size="13" font-weight="600" text-anchor="middle" fill="#e03131">❌ 不合理：A 同时联系 B、D、C 三个毛坯面</text>
