@@ -68,10 +68,10 @@ const heroTracks: QuickTrack[] = [
     link: '/math/calculus/ch04-exercises-2026-12-14'
   },
   {
-    title: '工程图学第7章 标准件、零件图与作业精讲',
-    meta: 'p.88~99 完整国标查表与改错攻略',
+    title: '工程图学第7章 标准件、零件图与极限配合',
+    meta: '第12~13次课全解 · p.88~103 作业攻略',
     section: 'drawing',
-    link: '/drawing/ch07/homework-and-checklist'
+    link: '/drawing/ch07/'
   }
 ]
 
@@ -110,17 +110,17 @@ const focusCards: FocusCard[] = [
     link: '/math/calculus/ch04-exercises-2026-12-14'
   },
   {
-    title: '工程图学第7章：标准件、常用件与零件图',
-    badge: '第12次课',
-    desc: '对齐谭建荣《图学基础教程》第3版：螺纹、紧固件、键销、齿轮、轴承、弹簧与零件图。',
+    title: '工程图学 7.2.2：表面粗糙度与极限配合',
+    badge: '12-17 第13次课',
+    desc: 'Ra/Rz 符号旋转规则、公差带正查与 JS6 倒查、基孔/基轴制配合速判口诀，附 6 道在线互动自测。',
     section: 'drawing',
     sectionLabel: '工程制图',
-    link: '/drawing/ch07/'
+    link: '/drawing/ch07/s7-2-roughness-and-tolerances'
   },
   {
-    title: '工程图学第7章作业精讲（p.88~99）',
+    title: '工程图学第7章作业精讲（p.88~103）',
     badge: '国标查表',
-    desc: '含 p.88 螺纹填表、p.89/93 改错、p.95 齿轮计算及 p.98~99 轴系装配图查表数据。',
+    desc: '含 p.88 螺纹、p.89/93 改错、p.95 齿轮、p.96 平键、p.98~99 轴系装配图及 p.102 公差配合完整解答。',
     section: 'drawing',
     sectionLabel: '工程制图',
     link: '/drawing/ch07/homework-and-checklist'
@@ -405,13 +405,14 @@ const filterOptions: Array<{ key: 'all' | 'cs' | 'math' | 'drawing'; label: stri
                 <a :href="withBase('/drawing/')" @click.stop>工程制图 / 机械制图</a>
               </h3>
               <p class="hs-bento-desc">
-                螺纹规定画法与标记、标准件、齿轮轴承、零件图表达及 p.88~99 作业完整国标查表。
+                螺纹标准件、齿轮轴承、零件工艺结构、表面粗糙度、极限与配合及 p.88~103 作业完整国标查表。
               </p>
             </div>
 
             <div class="hs-chip-row" @click.stop>
               <a class="hs-chip" :href="withBase('/drawing/ch07/')">第7章总览</a>
-              <a class="hs-chip" :href="withBase('/drawing/ch07/homework-and-checklist')">作业查表精讲</a>
+              <a class="hs-chip" :href="withBase('/drawing/ch07/s7-2-roughness-and-tolerances')">粗糙度与公差</a>
+              <a class="hs-chip" :href="withBase('/drawing/ch07/homework-and-checklist')">作业精讲</a>
             </div>
 
             <div class="hs-bento-foot">
