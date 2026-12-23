@@ -205,20 +205,97 @@ void bubble(int *a, int n)
 - 若 `char str[] = "abc\0def\0ghi", *p = str;`，则 `printf("%s", p + 5);` 从下标 5（`'e'`）开始输出，遇到下标 7 的 `'\0'` 停止，输出 `ef`！
 :::
 
-### 2. 指针版字符串操作必背套路
+### 2. 字符串输入与输出函数对比
+
+| 函数 | 遇到空格怎么办 | 末尾换行符 `\n` | 常见坑点 |
+| --- | --- | --- | --- |
+| `scanf("%s", s)` | **遇空格 / Tab / 回车即停** | 留在缓冲区 | `s` 前**绝不加 `&`**；无法读含空格的一整行 |
+| `gets(s)` | 可读空格，遇 `\n` 停 | 读走并丢弃，自动补 `'\0'` | 老教材/PTA 常见，但不检查缓冲区溢出（C11 已移除） |
+| `fgets(s, sizeof(s), stdin)` | 可读空格，安全防溢出 | **会把 `\n` 一并存入 `s`** | 若不需要换行符，需手动去掉末尾 `'\n'` |
+| `printf("%s", s)` | 正常输出直到 `'\0'` | 不自动换行 | 若数组缺少 `'\0'` 会越界输出乱码 |
+| `puts(s)` | 正常输出直到 `'\0'` | **自动追加一个换行 `\n`** | 常结合 `strcat` 返回值考（如 `puts(strcat(...))`） |
+
+---
+
+### 3. `<string.h>` 核心字符串处理函数（教材 8.4 必考重点！）
+
+使用以下函数必须先引入头文件：`#include <string.h>`。
+
+#### ① 四大必背核心函数
+
+| 函数原型 | 核心功能 | 返回值（高频考点！） | 必防易错坑 |
+| --- | --- | --- | --- |
+| **`char *strcpy(char *s1, const char *s2)`** | 把 `s2`（**连同末尾 `'\0'`**）复制到 `s1` 中 | 返回 **`s1` 的首地址** | `s1` 必须是**空间足够大且可修改的字符数组**，不能是字符串常量或未分配空间的指针；**不能用 `s1 = s2` 代替！** |
+| **`char *strcat(char *s1, const char *s2)`** | 把 `s2` 拼接到 `s1` 末尾（覆盖 `s1` 原 `'\0'`，末尾自动补新 `'\0'`） | 返回 **`s1` 的首地址** | `s1` 剩余空间必须能装下拼接后的总长度 + 1；结合指针偏移考：`puts(strcat(sp + 1, "ABCD" + 1))` 返回 `sp + 1`！ |
+| **`int strcmp(const char *s1, const char *s2)`** | 从左向右按 **ASCII 码字典序**逐字符比较 `s1` 与 `s2` | 相等返回 **`0`**；`s1 > s2` 返回**正数**；`s1 < s2` 返回**负数** | 1. **不按长度比较**（`"b" > "aaaa"`）；<br>2. 只保证正/负/0，**不要写 `== 1` 或 `== -1`**，要写 `> 0` / `< 0` / `== 0`；<br>3. **绝不能用 `s1 == s2` 判相等**（那是在比两个地址！） |
+| **`size_t strlen(const char *s)`** | 统计 `'\0'` 之前的有效字符个数（**不含 `'\0'`**） | 无符号整数 `size_t` | 1. 区分 `sizeof`（数组总字节数）与 `strlen`（遇首个 `'\0'` 即停）；<br>2. **无符号坑**：不要写 `if (strlen(a) - strlen(b) < 0)`（无符号相减永不为负！），必须写 `if (strlen(a) < strlen(b))`！ |
+
+#### ② 延伸常考函数（带长度限制 & 查找类）
+
+| 函数原型 | 核心功能 | 关键提醒 |
+| --- | --- | --- |
+| `char *strncpy(char *s1, const char *s2, size_t n)` | 最多从 `s2` 复制 `n` 个字符到 `s1` | ⚠️ 若 `s2` 长度 $\ge n$，**不会自动在末尾补 `'\0'`**，需手动补 `s1[n] = '\0'`！ |
+| `char *strncat(char *s1, const char *s2, size_t n)` | 最多把 `s2` 的前 `n` 个字符拼到 `s1` 后 | ✅ 无论是否截断，都会在末尾自动补 `'\0'` |
+| `int strncmp(const char *s1, const char *s2, size_t n)` | 仅比较 `s1` 和 `s2` 的前 `n` 个字符 | 返回规则同 `strcmp`（正 / 0 / 负） |
+| `char *strchr(const char *s, int c)` | 查找字符 `c` 在 `s` 中首次出现的位置 | 找到返回指向该字符的指针，找不到返回 `NULL` |
+| `char *strstr(const char *s1, const char *s2)` | 查找子串 `s2` 在 `s1` 中首次出现的位置 | 找到返回首次匹配位置的指针，找不到返回 `NULL` |
+
+::: danger 四大函数高频失分对比
+- ❌ `char s1[10] = "abc", s2[10]; s2 = s1;` → 编译报错！应写 `strcpy(s2, s1);`
+- ❌ `if (s1 == s2)` → 比较的是首地址（恒假）！应写 `if (strcmp(s1, s2) == 0)`
+- ❌ `char *p = "abc"; strcpy(p, "def");` → 写入只读常量区，**运行崩溃（段错误）**！
+- ❌ `char s[4] = "abc"; strcat(s, "de");` → 数组总长仅 4，拼接后需 6 字节，**缓冲区溢出越界**！
+- ✅ 嵌套调用合法（因为 `strcpy`/`strcat` 都返回目标首地址）：
+  `printf("%s\n", strcat(strcpy(buf, "Hello "), "World"));` → 输出 `Hello World`
+:::
+
+#### ③ 四大库函数的纯指针手写实现（函数题常考源码！）
 
 ```c
-/* 1. 纯指针求字符串长度（不使用 <string.h>） */
-int my_strlen(const char *p)
+/* 1. 手写 strlen：同数组指针相减 = 有效字符个数 */
+int my_strlen(const char *s)
 {
-    const char *q = p;
-    while (*q != '\0') {
-        q++;
-    }
-    return q - p;   /* 同数组指针相减 = 有效字符个数 */
+    const char *p = s;
+    while (*p != '\0') p++;
+    return p - s;
 }
 
-/* 2. 纯指针原地删除指定字符 c（双指针 read / write） */
+/* 2. 手写 strcpy：连同末尾 '\0' 一起复制，返回原首地址 */
+char *my_strcpy(char *s1, const char *s2)
+{
+    char *p = s1;
+    while ((*p++ = *s2++) != '\0')
+        ;
+    return s1;
+}
+
+/* 3. 手写 strcat：先定位到 s1 末尾，再拼接 s2 并补 '\0' */
+char *my_strcat(char *s1, const char *s2)
+{
+    char *p = s1;
+    while (*p != '\0') p++;
+    while ((*p++ = *s2++) != '\0')
+        ;
+    return s1;
+}
+
+/* 4. 手写 strcmp：跳过相同字符，返回首个不同字符的 ASCII 差值 */
+int my_strcmp(const char *s1, const char *s2)
+{
+    while (*s1 != '\0' && *s1 == *s2) {
+        s1++;
+        s2++;
+    }
+    return (unsigned char)*s1 - (unsigned char)*s2;
+}
+```
+
+---
+
+### 4. 指针版字符串算法必背套路（含教材 8.4 字符串压缩）
+
+```c
+/* 1. 纯指针原地删除指定字符 c（双指针 read / write） */
 void delchar(char *str, char c)
 {
     char *read = str, *write = str;
@@ -231,7 +308,7 @@ void delchar(char *str, char c)
     *write = '\0';  /* 千万别忘手动补结束符！ */
 }
 
-/* 3. 纯指针字符串逆序（禁数组、禁库函数） */
+/* 2. 纯指针字符串逆序（禁数组、禁库函数） */
 void reverse(char *p)
 {
     char *q = p;
@@ -247,6 +324,28 @@ void reverse(char *p)
         p++;
         q--;
     }
+}
+
+/* 3. 教材 8.4 经典例题：字符串压缩（如 "aaabbc" -> "3a2bc"） */
+void zip(char *p)
+{
+    char *q = p;
+    int n;
+    while (*p != '\0') {
+        n = 1;
+        while (*p == *(p + n)) {
+            n++;
+        }
+        if (n >= 10) {
+            *q++ = (n / 10) + '0';
+            *q++ = (n % 10) + '0';
+        } else if (n >= 2) {
+            *q++ = n + '0';
+        }
+        *q++ = *p;
+        p += n;
+    }
+    *q = '\0';
 }
 ```
 
@@ -317,8 +416,8 @@ int main(void)
 8. 指针加减整数按 `sizeof(*p)` 步进；同数组两指针相减得**元素个数**；**两指针绝不能相加**。
 9. 数组作函数参数传入的是首地址，函数内 `sizeof(a)` 是指针字节数，不是数组长度。
 10. `char *p = "hello";` 指向只读常量区，**严禁**写 `p[0] = 'H'` 或 `scanf("%s", p)`！
-11. `"ABCD" + 1` 合法，指向子串 `"BCD"`；`strcmp` 按 ASCII 字典序比较，不按长度比较。
-12. 手动修改/过滤/复制字符串结束时，**千万别忘补 `'\0'`**！
+11. `"ABCD" + 1` 合法，指向子串 `"BCD"`；字符串复制用 `strcpy`、拼接用 `strcat`、比较用 `strcmp(s1, s2) == 0`（按 ASCII 字典序，绝不能用 `==` 或 `=`）。
+12. `strlen` 返回无符号数 `size_t`（不含 `'\0'`），比较长短要写 `strlen(a) < strlen(b)`，不要写 `strlen(a) - strlen(b) < 0`；手动改字符串结束时**千万别忘补 `'\0'`**！
 13. 返回字符串首地址的函数（如 `str_cat`），要移动副本指针，保留原首地址用于 `return`。
 14. 循环结束后指针常停在末元素后一位，取最后一个元素要用 `*--p` 先回退。
 15. 用完 `malloc`/`calloc` 记得 `free(p); p = NULL;`，申请后先判 `p == NULL`。
