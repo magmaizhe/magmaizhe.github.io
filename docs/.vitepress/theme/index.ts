@@ -6,6 +6,7 @@ import PdfViewer from './components/PdfViewer.vue'
 import NavCards from './components/NavCards.vue'
 import QuizCard from './components/QuizCard.vue'
 import CodeJudge from './components/CodeJudge.vue'
+import HomeStudio from './components/HomeStudio.vue'
 import './custom.css'
 
 export default {
@@ -17,5 +18,6 @@ export default {
     app.component('NavCards', NavCards)
     app.component('QuizCard', QuizCard)
     app.component('CodeJudge', CodeJudge)
+    app.component('HomeStudio', HomeStudio)
   }
 } satisfies Theme

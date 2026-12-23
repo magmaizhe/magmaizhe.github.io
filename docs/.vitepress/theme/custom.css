@@ -24,6 +24,21 @@
   --vp-home-hero-name-background: linear-gradient(135deg, #91a7ff 0%, #3bc9db 60%, #38d9a9 100%);
 }
 
+/* Home navbar frosted glass polish when scrolled */
+.VPNavBar.home:not(.top) {
+  background-color: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.dark .VPNavBar.home:not(.top) {
+  background-color: rgba(17, 21, 31, 0.78) !important;
+}
+
+.VPHome {
+  margin-bottom: 56px !important;
+}
+
 /* Home feature cards polish */
 .VPFeature {
   border-radius: 14px !important;
